@@ -1,0 +1,14 @@
+import { chromium } from '@playwright/test';
+import path from 'node:path';
+const OUT = process.env.OUT;
+const browser = await chromium.launch({ channel: 'chrome' });
+const page = await (await browser.newContext({ baseURL: 'http://localhost:8881', viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' })).newPage();
+await page.goto('/shop/?nocache=1');
+await page.waitForLoadState('networkidle');
+await page.screenshot({ path: path.join(OUT, 'sidebar-scroll0-1280.png') });
+await page.evaluate(() => window.scrollTo(0, 420));
+await page.waitForTimeout(300);
+await page.screenshot({ path: path.join(OUT, 'sidebar-scroll420-1280.png') });
+const m = await page.evaluate(() => { const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; }; return { form: r('.moc-filter-form'), actions: r('.filters__actions'), roastLabels: [...document.querySelectorAll('.moc-filter-form label')].map((l) => l.textContent.trim().slice(0, 14) + ' ' + Math.round(l.getBoundingClientRect().top)).slice(0, 8) }; });
+console.log(JSON.stringify(m));
+await browser.close();

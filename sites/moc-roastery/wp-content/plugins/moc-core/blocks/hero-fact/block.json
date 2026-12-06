@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/hero-fact",
+	"title": "Hero fact",
+	"category": "moc-roastery",
+	"icon": "yes-alt",
+	"description": "One short fact with an icon under the hero buttons. The toolbar button \"Insert value from Site settings\" adds the free shipping minimum or the handling time, which update automatically.",
+	"keywords": [ "fact", "benefit", "moc" ],
+	"textdomain": "moc",
+	"parent": [ "moc/hero" ],
+	"attributes": {
+		"text": { "type": "string", "default": "" },
+		"icon": { "type": "string", "default": "check" }
+	},
+	"supports": { "html": false, "className": false, "customClassName": false, "reusable": false },
+	"example": { "attributes": { "icon": "leaf", "text": "Bought directly from the farms we visit" } },
+	"editorScript": "moc-block-hero-fact"
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/best-sellers",
+	"title": "Best sellers section",
+	"category": "moc-roastery",
+	"icon": "star-filled",
+	"description": "Section heading, a link to the shop and the best-selling products (ranked by sales). Click the text to edit it; choose how many products in the block settings.",
+	"keywords": [ "products", "best sellers", "shop", "moc" ],
+	"textdomain": "moc",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Customer favorites" },
+		"heading": { "type": "string", "default": "Best sellers" },
+		"linkText": { "type": "string", "default": "View all coffee" },
+		"linkUrl": { "type": "string", "default": "/shop/" },
+		"count": { "type": "number", "default": 4 }
+	},
+	"supports": { "html": false, "className": false },
+	"example": { "attributes": { "count": 2 } },
+	"editorScript": "moc-block-best-sellers"
+}

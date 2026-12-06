@@ -1,0 +1,38 @@
+{
+  "author": {
+    "login": "linh.pham",
+    "email": "linh.pham@mocroastery.example",
+    "first_name": "Linh",
+    "last_name": "Pham",
+    "display_name": "Linh Pham",
+    "description": "Head roaster at Mộc Roastery in Da Lat. Linh cups every batch before it is packed and writes our brew guides."
+  },
+  "images": [
+    { "file": "photos/hero-pour-over.jpg", "title": "Pour-over in a drip bag", "alt": "Hot water poured into a drip bag filter resting on a glass server" },
+    { "file": "photos/roasting-beans-scoop.jpg", "title": "Beans cooling after the roast", "alt": "Freshly roasted beans cooling in the roaster while a hand holds a steel scoop" },
+    { "file": "photos/beans-closeup.jpg", "title": "Roasted coffee beans", "alt": "Close-up of roasted coffee beans" },
+    { "file": "photos/coffee-cherries-harvest.jpg", "title": "Coffee cherries at harvest", "alt": "Hands holding ripe coffee cherries on the branch" },
+    { "file": "photos/pour-over-brewer.jpg", "title": "Pour-over brewer", "alt": "Hot water poured over coffee grounds in a pour-over brewer" },
+    { "file": "photos/steaming-cup-wood.jpg", "title": "Cup of coffee on a wooden table", "alt": "A steaming cup of coffee on a wooden table" },
+    { "file": "photos/beans-in-sack.jpg", "title": "Green and roasted beans in a sack", "alt": "Roasted coffee beans in an open jute sack" },
+    { "file": "photos/beans-wooden-table.jpg", "title": "Coffee beans on a wooden table", "alt": "Roasted coffee beans scattered on a wooden table" },
+    { "file": "photos/espresso-portafilter.jpg", "title": "Espresso shot", "alt": "Espresso pouring from a portafilter into a small cup" },
+
+    { "file": "products/bag-da-lat-honey.webp", "title": "Da Lat Honey Arabica", "alt": "Da Lat Honey Arabica coffee bag" },
+    { "file": "products/bag-da-lat-honey-250g.webp", "title": "Da Lat Honey Arabica, 250 g", "alt": "Da Lat Honey Arabica, 250 g bag" },
+    { "file": "products/bag-da-lat-honey-500g.webp", "title": "Da Lat Honey Arabica, 500 g", "alt": "Da Lat Honey Arabica, 500 g bag" },
+    { "file": "products/bag-da-lat-honey-1kg.webp", "title": "Da Lat Honey Arabica, 1 kg", "alt": "Da Lat Honey Arabica, 1 kg bag" },
+    { "file": "products/bag-cau-dat-washed.webp", "title": "Cau Dat Washed Typica", "alt": "Cau Dat Washed Typica coffee bag" },
+    { "file": "products/bag-khe-sanh-bourbon.webp", "title": "Khe Sanh Honey Bourbon", "alt": "Khe Sanh Honey Bourbon coffee bag" },
+    { "file": "products/bag-son-la-natural.webp", "title": "Son La Natural Catimor", "alt": "Son La Natural Catimor coffee bag" },
+    { "file": "products/bag-moc-house-blend.webp", "title": "Moc House Blend", "alt": "Moc House Blend coffee bag" },
+    { "file": "products/bag-bmt-robusta.webp", "title": "Buon Ma Thuot Fine Robusta", "alt": "Buon Ma Thuot Fine Robusta coffee bag" },
+    { "file": "products/bag-moc-phin-blend.webp", "title": "Moc Phin Blend", "alt": "Moc Phin Blend coffee bag" },
+    { "file": "products/bag-espresso-no1.webp", "title": "Espresso Moc No.1", "alt": "Espresso Moc No.1 coffee bag" },
+    { "file": "products/drip-box-da-lat-honey.webp", "title": "Drip Bags – Da Lat Honey", "alt": "Box of ten Da Lat Honey drip bags" },
+    { "file": "products/drip-box-son-la-natural.webp", "title": "Drip Bags – Son La Natural", "alt": "Box of ten Son La Natural drip bags" },
+    { "file": "products/v60-dripper.webp", "title": "Ceramic V60 Dripper", "alt": "Ceramic V60 dripper, size 02" },
+    { "file": "products/gooseneck-kettle.webp", "title": "Gooseneck Pouring Kettle", "alt": "Gooseneck pouring kettle, 600 ml" },
+    { "file": "products/gift-combo.webp", "title": "Pour-over Gift Combo", "alt": "Gift box with a green ribbon for the pour-over combo" }
+  ]
+}

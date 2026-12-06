@@ -1,0 +1,15 @@
+/*
+Theme Name:   Mộc Roastery Child
+Description:  Hand-coded Storefront child theme for Mộc Roastery, a small-batch Vietnamese specialty coffee shop built on WooCommerce. Portfolio demo website – not a real business.
+Author:       Mộc Roastery (portfolio demo)
+Template:     storefront
+Version: 0.10.0
+Requires at least: 6.5
+Requires PHP: 8.2
+License:      GNU General Public License v2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  moc
+Domain Path:  /languages
+*/
+
+/* Theme styles live in assets/css/ (added in T08). This file only carries the theme header. */

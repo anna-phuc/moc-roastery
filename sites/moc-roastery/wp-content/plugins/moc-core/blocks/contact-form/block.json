@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/contact-form",
+	"title": "Contact form",
+	"category": "moc-roastery",
+	"icon": "feedback",
+	"description": "Contact form card (messages are saved in Inquiries). Topics and the thank-you message are edited in Settings › Mộc Roastery.",
+	"keywords": [ "contact", "form", "message", "moc" ],
+	"textdomain": "moc",
+	"attributes": {},
+	"supports": { "html": false, "className": false, "customClassName": false, "multiple": false },
+	"example": { "attributes": {} },
+	"editorScript": "moc-block-contact-form"
+}

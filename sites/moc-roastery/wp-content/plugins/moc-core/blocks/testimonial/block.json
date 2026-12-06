@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/testimonial",
+	"title": "Customer quote",
+	"category": "moc-roastery",
+	"icon": "format-quote",
+	"description": "One customer quote: the words, the customer's name and city.",
+	"keywords": [ "testimonial", "review", "quote", "moc" ],
+	"textdomain": "moc",
+	"parent": [ "moc/testimonials" ],
+	"attributes": {
+		"quote": { "type": "string", "default": "" },
+		"name": { "type": "string", "default": "" },
+		"place": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "className": false, "customClassName": false, "reusable": false },
+	"example": { "attributes": { "quote": "Finally a phin blend that is dark without the bitterness.", "name": "Thu P.", "place": "Ho Chi Minh City" } },
+	"editorScript": "moc-block-testimonial"
+}

@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/hero",
+	"title": "Hero (heading, buttons, photo)",
+	"category": "moc-roastery",
+	"icon": "cover-image",
+	"description": "Top section of a page: small label, big heading, intro, two buttons, short facts and a large photo. Click any text to edit it; click the photo to replace it. Use once per page, at the top.",
+	"keywords": [ "hero", "banner", "header", "moc" ],
+	"textdomain": "moc",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Small-batch coffee from Da Lat" },
+		"heading": { "type": "string", "default": "Roasted slow. Poured with care." },
+		"level": { "type": "number", "default": 1 },
+		"lead": { "type": "string", "default": "Specialty beans bought straight from highland farms, roasted in small batches every week and shipped within two days of the roast." },
+		"primaryText": { "type": "string", "default": "Shop now" },
+		"primaryUrl": { "type": "string", "default": "/shop/" },
+		"secondaryText": { "type": "string", "default": "Read our story" },
+		"secondaryUrl": { "type": "string", "default": "/our-story/" },
+		"mediaId": { "type": "number", "default": 0 },
+		"mediaAlt": { "type": "string", "default": "" },
+		"priority": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "className": false },
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{ "name": "moc/hero-fact", "attributes": { "icon": "flame", "text": "Roasted to order, never from a shelf" } },
+			{ "name": "moc/hero-fact", "attributes": { "icon": "truck", "text": "Free shipping on orders over $50" } }
+		]
+	},
+	"editorScript": "moc-block-hero"
+}

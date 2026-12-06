@@ -1,0 +1,45 @@
+{
+  "front_page": "home",
+  "privacy_page": "privacy-policy",
+  "woo_pages": [
+    { "key": "page-shop", "option": "woocommerce_shop_page_id", "title": "Shop", "order": 1, "description": "Shop small-batch Vietnamese coffee from Mộc Roastery: single origins, house blends, drip bags, brewing gear and gift combos. Filter by origin, roast and brew method.", "excerpt": "Single origins, blends, drip bags and the gear to brew them. Filter by where it grew, how dark we roasted it, or how you brew." },
+    { "key": "page-cart", "option": "woocommerce_cart_page_id", "title": "Cart", "order": 2, "description": "Your Mộc Roastery cart." },
+    { "key": "page-checkout", "option": "woocommerce_checkout_page_id", "title": "Checkout", "order": 3, "description": "Secure checkout for your Mộc Roastery order." },
+    { "key": "page-my-account", "option": "woocommerce_myaccount_page_id", "title": "My Account", "order": 4, "description": "Sign in to your Mộc Roastery account to see your orders and saved addresses." }
+  ],
+  "menus": {
+    "primary": {
+      "name": "Primary",
+      "items": [
+        { "type": "page", "slug": "home", "title": "Home" },
+        { "type": "page", "slug": "shop", "title": "Shop", "children": [
+          { "type": "product_cat", "slug": "coffee-beans" },
+          { "type": "product_cat", "slug": "drip-bags" },
+          { "type": "product_cat", "slug": "gear" },
+          { "type": "product_cat", "slug": "gift-combos" }
+        ] },
+        { "type": "page", "slug": "brew-guides", "title": "Brew Guides" },
+        { "type": "page", "slug": "our-story", "title": "Our Story" },
+        { "type": "page", "slug": "contact", "title": "Contact" }
+      ]
+    },
+    "moc_footer": {
+      "name": "Footer",
+      "items": [
+        { "type": "page", "slug": "shipping-returns", "title": "Shipping & Returns" },
+        { "type": "page", "slug": "terms", "title": "Terms & Conditions" },
+        { "type": "page", "slug": "privacy-policy", "title": "Privacy Policy" },
+        { "type": "page", "slug": "about-this-project", "title": "About this project" },
+        { "type": "page", "slug": "my-account", "title": "My Account" }
+      ]
+    },
+    "footer-learn": {
+      "name": "Learn",
+      "items": [
+        { "type": "page", "slug": "brew-guides", "title": "Brew Guides" },
+        { "type": "page", "slug": "our-story", "title": "Our Story" },
+        { "type": "page", "slug": "contact", "title": "Contact" }
+      ]
+    }
+  }
+}

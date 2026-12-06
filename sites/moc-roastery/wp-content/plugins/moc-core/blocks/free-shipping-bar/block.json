@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/free-shipping-bar",
+	"title": "Free shipping progress bar",
+	"category": "moc-roastery",
+	"icon": "car",
+	"description": "\"You're $X away from free shipping\" with a progress bar, from the visitor's cart. Hidden while the cart is empty. The minimum comes from WooCommerce › Settings › Shipping › Free shipping.",
+	"keywords": [ "free shipping", "cart", "progress", "moc" ],
+	"textdomain": "moc",
+	"attributes": {},
+	"supports": { "html": false, "className": false, "customClassName": false, "multiple": false },
+	"example": { "attributes": {} },
+	"editorScript": "moc-block-free-shipping-bar"
+}

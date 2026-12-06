@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/story",
+	"title": "Photo and story",
+	"category": "moc-roastery",
+	"icon": "align-pull-left",
+	"description": "Photo beside a small label, heading, two paragraphs and a button (the \"How we roast\" section). Click any text to edit it; click the photo to replace it.",
+	"keywords": [ "story", "about", "image", "text", "moc" ],
+	"textdomain": "moc",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "How we roast" },
+		"heading": { "type": "string", "default": "Twelve kilos at a time, by sound and smell." },
+		"lead": { "type": "string", "default": "Every batch is small enough to watch. We roast on Tuesdays and Fridays, rest the beans for three days, and ship the same week, so what reaches your kitchen is still waking up." },
+		"text": { "type": "string", "default": "Our beans come from growers in Da Lat, Buon Ma Thuot, Son La and Khe Sanh whom we pay above the going rate, and whose region is printed on every bag." },
+		"buttonText": { "type": "string", "default": "Read our story" },
+		"buttonUrl": { "type": "string", "default": "/our-story/" },
+		"mediaId": { "type": "number", "default": 0 },
+		"mediaAlt": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "className": false },
+	"example": { "attributes": {} },
+	"editorScript": "moc-block-story"
+}

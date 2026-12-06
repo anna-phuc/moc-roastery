@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/child-pages",
+	"title": "Child pages list",
+	"category": "moc-roastery",
+	"icon": "list-view",
+	"description": "Lists the published child pages of a page (e.g. every brew guide under Brew Guides) with their excerpt. A new child page appears here automatically.",
+	"keywords": [ "pages", "list", "guides", "subpages", "moc" ],
+	"textdomain": "moc",
+	"attributes": {
+		"parentId": { "type": "number", "default": 0 },
+		"showSummary": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "className": false, "customClassName": false },
+	"example": { "attributes": {} },
+	"editorScript": "moc-block-child-pages"
+}

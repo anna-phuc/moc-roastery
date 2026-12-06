@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<ruleset name="Moc Roastery">
+	<description>WordPress Coding Standards for the moc-child theme and the moc-core plugin (PLAN T26).</description>
+
+	<!-- Own code only. WooCommerce template overrides in moc-child/woocommerce/ are scanned too: they are copies
+	     of WooCommerce templates edited for this shop, so they follow the same rules, except the hook-name, template
+	     variable and text-domain checks excluded further down. -->
+	<file>wp-content/themes/moc-child</file>
+	<file>wp-content/plugins/moc-core</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*.min.css</exclude-pattern>
+	<exclude-pattern>*.min.js</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- PHP 8.2 (LocalWP binary), WordPress 6.5+ (plugin/theme header "Requires at least"). -->
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="moc"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Functions, hooks and globals moc_core_* (plugin) and moc_child_* (theme), constants MOC_CORE_* / MOC_CHILD_*.
+	     "moc" / "moc_" is shorter than the 4 characters WPCS accepts (ShortPrefixPassed), so the prefixes are
+	     "moc_core" and "moc_child" (same rule as the other sites: xdj_core / xdj_child, lk_core / lk_child).
+	     Option, meta and transient keys keep the short "moc_" form; PrefixAllGlobals does not check them. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="moc_core"/>
+				<element value="moc_child"/>
+			</property>
+		</properties>
+		<!-- WooCommerce template overrides (moc-child/woocommerce/) must keep WooCommerce's own hook names
+		     (do_action( 'woocommerce_…' )) and the template variables WooCommerce passes in ($order, $notices…),
+		     otherwise the overrides stop working. -->
+		<exclude-pattern>*/moc-child/woocommerce/*</exclude-pattern>
+	</rule>
+
+	<!-- Strings copied unchanged from the WooCommerce templates keep the 'woocommerce' text domain so they reuse
+	     WooCommerce's existing translations; every string written for this shop uses 'moc'. -->
+	<rule ref="WordPress.WP.I18n.TextDomainMismatch">
+		<exclude-pattern>*/moc-child/woocommerce/*</exclude-pattern>
+	</rule>
+</ruleset>

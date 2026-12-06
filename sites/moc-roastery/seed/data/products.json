@@ -1,0 +1,275 @@
+{
+  "attributes": [
+    {
+      "slug": "origin",
+      "name": "Origin",
+      "order_by": "menu_order",
+      "terms": [
+        { "slug": "da-lat", "name": "Da Lat" },
+        { "slug": "buon-ma-thuot", "name": "Buon Ma Thuot" },
+        { "slug": "son-la", "name": "Son La" },
+        { "slug": "khe-sanh", "name": "Khe Sanh" }
+      ]
+    },
+    {
+      "slug": "roast",
+      "name": "Roast",
+      "order_by": "menu_order",
+      "terms": [
+        { "slug": "light", "name": "Light" },
+        { "slug": "medium", "name": "Medium" },
+        { "slug": "dark", "name": "Dark" }
+      ]
+    },
+    {
+      "slug": "flavor-notes",
+      "name": "Flavor notes",
+      "order_by": "menu_order",
+      "terms": [
+        { "slug": "honey", "name": "Honey" },
+        { "slug": "citrus", "name": "Citrus" },
+        { "slug": "stone-fruit", "name": "Stone fruit" },
+        { "slug": "chocolate", "name": "Chocolate" },
+        { "slug": "caramel", "name": "Caramel" },
+        { "slug": "nutty", "name": "Nutty" },
+        { "slug": "floral", "name": "Floral" },
+        { "slug": "spice", "name": "Spice" }
+      ]
+    },
+    {
+      "slug": "brew-method",
+      "name": "Brew method",
+      "order_by": "menu_order",
+      "terms": [
+        { "slug": "v60", "name": "V60" },
+        { "slug": "phin", "name": "Phin" },
+        { "slug": "french-press", "name": "French Press" },
+        { "slug": "espresso", "name": "Espresso" },
+        { "slug": "cold-brew", "name": "Cold Brew" }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "slug": "coffee-beans",
+      "name": "Coffee Beans",
+      "description": "Single origins and house blends from the Vietnamese highlands, roasted in small batches in Da Lat and shipped within {{token:handling_time}} of roasting."
+    },
+    {
+      "slug": "drip-bags",
+      "name": "Drip Bags",
+      "description": "Pre-ground coffee in single-cup filter bags. Hang one on your mug, pour hot water, and you have a clean cup anywhere."
+    },
+    {
+      "slug": "gear",
+      "name": "Gear",
+      "description": "Simple, sturdy brewing tools we use at the roastery every day."
+    },
+    {
+      "slug": "gift-combos",
+      "name": "Gift Combos",
+      "description": "Ready-made sets for someone who is just starting to brew at home."
+    }
+  ],
+  "variation_attributes": {
+    "weight": { "name": "Weight", "options": ["250 g", "500 g", "1 kg"], "sku": ["250g", "500g", "1kg"] },
+    "grind": { "name": "Grind", "options": ["Whole bean", "Phin grind", "Pour-over grind"], "sku": ["wb", "phin", "po"] }
+  },
+  "products": [
+    {
+      "key": "p01", "slug": "da-lat-honey-arabica", "name": "Da Lat Honey Arabica", "sku": "moc-da-lat-honey",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["da-lat"], "roast": ["light"], "flavor-notes": ["honey", "citrus", "stone-fruit"], "brew-method": ["v60", "cold-brew"],
+      "prices": { "250 g": "18", "500 g": "34", "1 kg": "62" },
+      "out_of_stock_variations": [["1 kg", "Whole bean"]],
+      "image": "bag-da-lat-honey", "weight_images": { "250 g": "bag-da-lat-honey-250g", "500 g": "bag-da-lat-honey-500g", "1 kg": "bag-da-lat-honey-1kg" },
+      "gallery": ["pour-over-brewer", "beans-closeup"],
+      "total_sales": 148,
+      "short_description": "Our best-loved single origin: a light, sweet honey-processed arabica with notes of wildflower honey, orange zest and ripe peach.",
+      "description": "Our best-loved single origin comes from a small group of farming families on the pine-covered slopes outside Da Lat, at around 1,500 meters. The ripe cherries are pulped and then dried with part of their sticky fruit still on the bean – the honey process – on raised beds for about three weeks.\n\nThat slow drying gives a sweet, round cup with notes of wildflower honey, orange zest and ripe peach. We roast it light to keep the acidity bright and the finish clean.\n\nBrew it as a V60 to taste the citrus, or as cold brew for a sweet, juicy glass on a warm afternoon. Every bag is roasted to order in small batches and shipped within {{token:handling_time}} of roasting.",
+      "brew": {
+        "method": "V60 pour-over",
+        "ratio": "1:16 (15 g coffee to 240 g water)",
+        "temp": "93 °C",
+        "grind": "Medium-fine, like table salt",
+        "time": "2:45 – 3:15",
+        "steps": ["Rinse the paper filter with hot water and discard the water.", "Add 15 g of coffee and bloom for 30 seconds with 45 g of water.", "Pour in slow circles up to 120 g.", "Wait a few seconds, then pour to 240 g.", "Let it draw down; it should finish between 2:45 and 3:15.", "Swirl the server and serve straight away."]
+      }
+    },
+    {
+      "key": "p02", "slug": "cau-dat-washed-typica", "name": "Cau Dat Washed Typica", "sku": "moc-cau-dat-typica",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["da-lat"], "roast": ["light"], "flavor-notes": ["floral", "citrus"], "brew-method": ["v60", "french-press"],
+      "prices": { "250 g": "20", "500 g": "38", "1 kg": "68" },
+      "image": "bag-cau-dat-washed",
+      "gallery": ["pour-over-brewer", "steaming-cup-wood"],
+      "total_sales": 74,
+      "short_description": "A delicate washed Typica from the old coffee hills of Cau Dat, with jasmine, lemon peel and a tea-like body.",
+      "description": "Typica is one of the oldest arabica varieties in Vietnam, first planted in Cau Dat, east of Da Lat, more than a century ago. A handful of old trees still grow on these misty hills, and this lot comes from growers who pick only the reddest cherries by hand.\n\nThe coffee is fully washed and dried on clean patios, which gives a delicate, tea-like body with jasmine florals and a lemony brightness. We roast it light and let it rest for five days before packing so the flavors open up.\n\nIt shines in a V60, or in a French press with a slightly coarser grind. Drink it black to catch the floral finish.",
+      "brew": {
+        "method": "V60 pour-over",
+        "ratio": "1:16.5 (15 g coffee to 250 g water)",
+        "temp": "94 °C",
+        "grind": "Medium-fine, a touch finer than sea salt",
+        "time": "2:45 – 3:00",
+        "steps": ["Rinse the filter and warm the dripper and server.", "Add 15 g of coffee and bloom with 40 g of water for 40 seconds.", "Pour gently to 150 g, keeping the stream in the center.", "Pour to 250 g once the bed has dropped a little.", "Give the dripper one gentle swirl to flatten the bed.", "Let it finish draining by about 3:00 and serve."]
+      }
+    },
+    {
+      "key": "p03", "slug": "khe-sanh-honey-bourbon", "name": "Khe Sanh Honey Bourbon", "sku": "moc-khe-sanh-bourbon",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["khe-sanh"], "roast": ["light"], "flavor-notes": ["honey", "caramel", "stone-fruit"], "brew-method": ["v60"],
+      "prices": { "250 g": "22", "500 g": "40", "1 kg": "72" },
+      "image": "bag-khe-sanh-bourbon",
+      "gallery": ["pour-over-brewer", "beans-closeup"],
+      "total_sales": 52,
+      "short_description": "A syrupy honey-processed Yellow Bourbon from Khe Sanh with brown sugar, caramel and ripe plum.",
+      "description": "Khe Sanh sits in the hills of Quang Tri province, close to the Lao border, where red volcanic soil and a long dry season suit arabica well. This Yellow Bourbon lot is honey processed on a family farm that dries every batch under shade nets, so the beans dry evenly and never crack.\n\nExpect a syrupy cup with brown sugar, caramel and stone fruit, and a gentle acidity like a ripe plum. It is the sweetest coffee on our shelf, and the one we pour for guests who say they do not like light roasts.\n\nBest as a V60; try a 1:15 ratio for a fuller body.",
+      "brew": {
+        "method": "V60 pour-over",
+        "ratio": "1:15 (16 g coffee to 240 g water)",
+        "temp": "92 °C",
+        "grind": "Medium-fine, like table salt",
+        "time": "2:30 – 3:00",
+        "steps": ["Rinse the filter with hot water.", "Add 16 g of coffee and bloom with 50 g of water for 30 seconds.", "Pour to 140 g in steady circles.", "Pour the rest to 240 g in one calm pour.", "Let the bed drain completely, around 2:30 to 3:00.", "Let the cup cool for a minute – the sweetness grows as it cools."]
+      }
+    },
+    {
+      "key": "p04", "slug": "son-la-natural-catimor", "name": "Son La Natural Catimor", "sku": "moc-son-la-catimor",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["son-la"], "roast": ["medium"], "flavor-notes": ["chocolate", "spice", "nutty"], "brew-method": ["french-press", "phin"],
+      "prices": { "250 g": "16", "500 g": "30", "1 kg": "54" },
+      "image": "bag-son-la-natural",
+      "gallery": ["beans-closeup", "steaming-cup-wood"],
+      "total_sales": 97,
+      "short_description": "A full, chocolatey natural-process arabica from the north-west mountains, with warm spice and roasted hazelnut.",
+      "description": "Son La, in the north-west mountains, grows most of the arabica in northern Vietnam, much of it Catimor planted on steep terraces between corn fields and tea. For this lot the whole cherries are dried in the sun for up to four weeks before hulling – the natural process – which brings the fruit and body forward.\n\nWe roast it to a medium level for a heavy, chocolatey cup with warm spice, roasted hazelnut and a little dried cherry on the finish. It stands up well to milk and condensed milk.\n\nUse it in a French press or a phin. A dependable everyday coffee with a lot of character for the price.",
+      "brew": {
+        "method": "French press",
+        "ratio": "1:15 (30 g coffee to 450 g water)",
+        "temp": "95 °C",
+        "grind": "Coarse, like rough sea salt",
+        "time": "4:00 steep",
+        "steps": ["Warm the French press with hot water and pour it out.", "Add 30 g of coarsely ground coffee.", "Pour 450 g of water and make sure all the grounds are wet.", "Put the lid on and steep for 4 minutes.", "Break the crust, skim off the foam, and press the plunger down slowly.", "Pour everything into cups straight away so it does not over-extract."]
+      }
+    },
+    {
+      "key": "p05", "slug": "moc-house-blend", "name": "Moc House Blend", "sku": "moc-house-blend",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["da-lat", "buon-ma-thuot"], "roast": ["medium"], "flavor-notes": ["caramel", "chocolate"], "brew-method": ["v60", "french-press", "phin"],
+      "prices": { "250 g": "15", "500 g": "28", "1 kg": "50" },
+      "image": "bag-moc-house-blend",
+      "gallery": ["roasting-beans-scoop", "steaming-cup-wood"],
+      "total_sales": 132,
+      "short_description": "The coffee we drink at the roastery all day: Da Lat arabica with a little fine robusta, sweet, balanced and forgiving.",
+      "description": "Our house blend is the coffee we drink at the roastery from opening to closing time. It pairs washed arabica from Da Lat with a smaller share of fine robusta from Buon Ma Thuot, roasted separately and blended after resting.\n\nThe arabica brings caramel sweetness and a soft acidity; the robusta adds body, a thick crema and a cocoa finish. The result is balanced and forgiving: it tastes good as a pour-over, rich in a French press and strong enough for a phin with condensed milk.\n\nIf you are not sure where to start, start here. We roast it twice a week and pack it within {{token:handling_time}}.",
+      "brew": {
+        "method": "French press",
+        "ratio": "1:15 (30 g coffee to 450 g water)",
+        "temp": "94 °C",
+        "grind": "Coarse, like rough sea salt",
+        "time": "4:00 steep",
+        "steps": ["Warm the press and pour the water out.", "Add 30 g of coarse coffee and pour 450 g of water over it.", "Stir once after 1 minute.", "Steep until 4:00 with the lid on.", "Skim the foam and press slowly.", "Serve right away, or decant into a jug."]
+      }
+    },
+    {
+      "key": "p06", "slug": "buon-ma-thuot-fine-robusta", "name": "Buon Ma Thuot Fine Robusta", "sku": "moc-bmt-robusta",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["buon-ma-thuot"], "roast": ["medium"], "flavor-notes": ["chocolate", "nutty"], "brew-method": ["phin", "espresso"],
+      "prices": { "250 g": "15", "500 g": "27", "1 kg": "49" },
+      "image": "bag-bmt-robusta",
+      "gallery": ["beans-in-sack", "beans-closeup"],
+      "total_sales": 88,
+      "short_description": "Hand-sorted fine robusta from the Central Highlands: smooth and heavy, with dark chocolate and roasted peanut.",
+      "description": "Buon Ma Thuot is the coffee capital of the Central Highlands, and robusta is its everyday bean. Fine robusta is different from the commodity kind: only ripe cherries are picked, then sorted by hand and dried slowly on clean patios, so the cup is free of the harsh, rubbery notes robusta is known for.\n\nRoasted medium, it is smooth and heavy, with dark chocolate, roasted peanut and a long, low bitterness. It has about twice the caffeine of arabica.\n\nBrew it in a phin for classic Vietnamese iced coffee with condensed milk, or pull it as an espresso for a thick, lasting crema.",
+      "brew": {
+        "method": "Vietnamese phin",
+        "ratio": "1:5 (20 g coffee to 100 g water)",
+        "temp": "96 °C",
+        "grind": "Medium-fine, slightly coarser than espresso",
+        "time": "4:00 – 5:00 drip",
+        "steps": ["Add 2 tablespoons of condensed milk to a heatproof glass (optional).", "Put 20 g of coffee in the phin, shake it level and set the press on top.", "Pour 20 g of water and let the coffee bloom for 30 seconds.", "Fill the chamber with 80 g more water and put the lid on.", "Let it drip for 4 to 5 minutes; if it runs faster, grind finer next time.", "Stir with the condensed milk and pour over a glass of ice."]
+      }
+    },
+    {
+      "key": "p07", "slug": "moc-phin-blend", "name": "Moc Phin Blend", "sku": "moc-phin-blend",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["da-lat", "buon-ma-thuot"], "roast": ["dark"], "flavor-notes": ["chocolate", "spice"], "brew-method": ["phin"],
+      "prices": { "250 g": "14", "500 g": "26", "1 kg": "48" },
+      "image": "bag-moc-phin-blend",
+      "gallery": ["beans-wooden-table", "beans-closeup"],
+      "total_sales": 121,
+      "short_description": "A dark blend made for the phin and condensed milk – bittersweet chocolate and warm spice, without the burnt edge.",
+      "description": "We built this blend for the Vietnamese phin filter and for coffee with condensed milk. Robusta from Buon Ma Thuot gives strength and body; arabica from Da Lat rounds it off with sweetness.\n\nUnlike many dark roasts, we take it just into second crack and no further, with no butter, sugar or flavorings added in the roaster. That keeps the bittersweet chocolate and warm spice without the burnt, ashy edge.\n\nUse a medium-fine grind and let it drip slowly for four to five minutes, then pour it over ice with a spoon of condensed milk – or drink it black and hot on a cool morning.",
+      "brew": {
+        "method": "Vietnamese phin",
+        "ratio": "1:5 (20 g coffee to 100 g water)",
+        "temp": "96 °C",
+        "grind": "Medium-fine, slightly coarser than espresso",
+        "time": "4:00 – 5:00 drip",
+        "steps": ["Warm the phin and the glass with hot water.", "Add 20 g of coffee, shake it level and rest the press on top without squeezing.", "Bloom with 20 g of water for 30 seconds.", "Fill up with 80 g of water and cover with the lid.", "Wait for the last drops, about 4 to 5 minutes.", "Drink it black, or stir in condensed milk and pour over ice."]
+      }
+    },
+    {
+      "key": "p08", "slug": "espresso-moc-no-1", "name": "Espresso Moc No.1", "sku": "moc-espresso-no1",
+      "type": "variable", "category": "coffee-beans",
+      "origin": ["da-lat", "son-la"], "roast": ["dark"], "flavor-notes": ["chocolate", "caramel", "nutty"], "brew-method": ["espresso"],
+      "prices": { "250 g": "17", "500 g": "32", "1 kg": "58" },
+      "image": "bag-espresso-no1",
+      "gallery": ["espresso-portafilter", "beans-closeup"],
+      "total_sales": 45,
+      "short_description": "An all-arabica espresso blend from Da Lat and Son La: dense and syrupy, with milk chocolate, caramel and toasted almond.",
+      "description": "Espresso Moc No.1 is our answer to the question we hear most from cafe owners: can Vietnamese coffee make a sweet, balanced espresso? We combine a honey-processed arabica from Da Lat with a natural arabica from Son La and roast them together to a full, dark profile.\n\nAs a straight shot it is dense and syrupy, with milk chocolate, caramel and toasted almond. In a flat white or a latte it tastes like a chocolate bar with a nutty finish.\n\nDial in around 18 g in and 36 g out in 28 to 30 seconds, and rest the beans for a week after the roast date for the best crema.",
+      "brew": {
+        "method": "Espresso",
+        "ratio": "1:2 (18 g coffee to 36 g espresso)",
+        "temp": "93 °C",
+        "grind": "Fine, like powdered sugar with a little grit",
+        "time": "28 – 30 seconds",
+        "steps": ["Flush the group head and dry the basket.", "Dose 18 g of freshly ground coffee into the basket.", "Distribute evenly and tamp level with firm pressure.", "Lock in and start the shot straight away.", "Stop at 36 g in the cup, around 28 to 30 seconds.", "Taste: grind finer if it is sour, coarser if it is bitter."]
+      }
+    },
+    {
+      "key": "p09", "slug": "drip-bags-da-lat-honey", "name": "Drip Bags – Da Lat Honey (10 sachets)", "sku": "moc-drip-da-lat-honey",
+      "type": "simple", "category": "drip-bags",
+      "origin": ["da-lat"], "roast": ["light"], "flavor-notes": ["honey", "citrus"], "brew-method": ["v60"],
+      "price": "12", "stock_status": "instock",
+      "image": "drip-box-da-lat-honey", "total_sales": 66,
+      "short_description": "Ten single-cup drip bags of Da Lat Honey Arabica. Hang one on your mug, pour, and enjoy a clean, sweet cup anywhere.",
+      "description": "Ten single-cup drip bags filled with our Da Lat Honey Arabica, ground for pour-over on the day we pack them and sealed in a foil sachet to keep them fresh.\n\nTear the top, hang the bag on your mug and pour about 180 ml of water just off the boil in three slow pours. Wait two minutes, lift the bag out, and you have a clean, sweet cup with honey and citrus – at the office, on a train or at a campsite in the hills.\n\nEach sachet holds 12 g of coffee. Best within three months of the roast date printed on the box."
+    },
+    {
+      "key": "p10", "slug": "drip-bags-son-la-natural", "name": "Drip Bags – Son La Natural (10 sachets)", "sku": "moc-drip-son-la-natural",
+      "type": "simple", "category": "drip-bags",
+      "origin": ["son-la"], "roast": ["medium"], "flavor-notes": ["chocolate", "spice"], "brew-method": ["v60"],
+      "price": "12", "stock_status": "outofstock",
+      "image": "drip-box-son-la-natural", "total_sales": 30,
+      "short_description": "Ten drip bags of our chocolatey Son La Natural Catimor. Sold out for now – the next batch is on the drying beds.",
+      "description": "Ten single-cup drip bags filled with Son La Natural Catimor: a medium roast with dark chocolate, warm spice and a heavy body that holds up to a splash of milk.\n\nHang a bag on your mug and pour about 180 ml of water just off the boil in three slow pours, then wait two minutes before lifting it out.\n\nThis box is sold out for now. The next harvest from Son La is still drying, and we will roast and pack it as soon as it arrives in Da Lat. In the meantime, try the whole beans of the same coffee or the Da Lat Honey drip bags."
+    },
+    {
+      "key": "p11", "slug": "ceramic-v60-dripper-size-02", "name": "Ceramic V60 Dripper, size 02", "sku": "moc-gear-v60-02",
+      "type": "simple", "category": "gear",
+      "price": "24", "stock_status": "instock",
+      "image": "v60-dripper", "total_sales": 38,
+      "short_description": "A glazed ceramic cone dripper, size 02 – the same simple dripper we use on our brew bar. Brews one to four cups.",
+      "description": "A size 02 cone dripper in glazed ceramic, the same kind we use every day on our brew bar. The spiral ribs and the single large opening let you control the flow with your pour: pour slowly for a sweeter, fuller cup, or faster for a lighter one.\n\nCeramic holds heat well, so rinse the dripper with hot water before you brew. It sits on most mugs and servers and brews one to four cups at a time.\n\nUses size 02 cone paper filters (not included). Dishwasher safe."
+    },
+    {
+      "key": "p12", "slug": "gooseneck-pouring-kettle-600-ml", "name": "Gooseneck Pouring Kettle, 600 ml", "sku": "moc-gear-kettle-600",
+      "type": "simple", "category": "gear",
+      "price": "42", "stock_status": "instock",
+      "image": "gooseneck-kettle", "total_sales": 21,
+      "short_description": "A 600 ml stainless steel stovetop kettle with a slim gooseneck spout for a slow, steady pour-over stream.",
+      "description": "A 600 ml stainless steel kettle with a slim gooseneck spout for a slow, steady and precise pour – the most useful upgrade for anyone brewing pour-over at home.\n\nThe balanced handle stays cool, and the narrow spout makes it easy to pour in small circles and keep the coffee bed even. It works on gas, electric and induction stovetops.\n\nFill it to the line for two cups of V60, or use it to fill your phin a little at a time. Hand wash and dry after use."
+    },
+    {
+      "key": "p13", "slug": "pour-over-gift-combo", "name": "Pour-over Gift Combo", "sku": "moc-combo-pour-over",
+      "type": "simple", "convert_from": ["grouped"], "category": "gift-combos",
+      "price": "78", "stock_status": "instock",
+      "image": "gift-combo", "total_sales": 12,
+      "short_description": "Everything a friend needs to start brewing pour-over at home, in one gift box: a ceramic V60 dripper, a 600 ml gooseneck kettle and ten Da Lat Honey drip bags.",
+      "description": "Everything a friend needs to start brewing pour-over at home, packed together in one gift box.\n\n<strong>In the box</strong>\n<ul><li>Ceramic V60 dripper, size 02 – the same cone dripper we use on our brew bar.</li><li>Gooseneck pouring kettle, 600 ml – stainless steel, works on gas, electric and induction stovetops.</li><li>Drip bags – Da Lat Honey, 10 sachets – to enjoy while they learn.</li></ul>\n\nOne box, one price: $78, the same as buying the three items on their own. We pack the set in recycled paper with a handwritten note card. Pair it with a bag of Da Lat Honey Arabica and our V60 brew guide for the full experience."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/testimonials",
+	"title": "Customer quotes",
+	"category": "moc-roastery",
+	"icon": "format-quote",
+	"description": "Small label, heading and customer quotes in a row of cards. Click a quote to edit it; add one with the + button, remove or move one with the block toolbar.",
+	"keywords": [ "testimonials", "reviews", "quotes", "moc" ],
+	"textdomain": "moc",
+	"allowedBlocks": [ "moc/testimonial" ],
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Kind words" },
+		"heading": { "type": "string", "default": "What our customers say" }
+	},
+	"supports": { "html": false, "className": false },
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{ "name": "moc/testimonial", "attributes": { "quote": "The Da Lat Honey tastes like orange blossom in a V60.", "name": "Hannah L.", "place": "Portland" } },
+			{ "name": "moc/testimonial", "attributes": { "quote": "Fresh, roasted date on the bag, arrived in four days.", "name": "Marco R.", "place": "Berlin" } }
+		]
+	},
+	"editorScript": "moc-block-testimonials"
+}

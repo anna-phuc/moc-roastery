@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/newsletter-form",
+	"title": "Newsletter sign-up form",
+	"category": "moc-roastery",
+	"icon": "email",
+	"description": "Email field and Subscribe button (sign-ups are saved in Inquiries). Same as the [moc_newsletter_form] shortcode.",
+	"keywords": [ "newsletter", "form", "email", "subscribe", "moc" ],
+	"textdomain": "moc",
+	"attributes": {},
+	"supports": { "html": false, "className": false, "customClassName": false, "multiple": false },
+	"example": { "attributes": {} },
+	"editorScript": "moc-block-newsletter-form"
+}

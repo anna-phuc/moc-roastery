@@ -1,0 +1,1 @@
+Archived (not loaded since moc-core 0.9.0): the five home-page block patterns and their loader (patterns.php), replaced by the blocks in `blocks/` (QC-BACKEND BE-MOC-11, minor-fix brief A5); kept for reference, never registered.

@@ -1,0 +1,30 @@
+/*
+ * Block editor only (add_editor_style() in functions.php, after main.css). WordPress scopes these selectors to
+ * the editor canvas. The Mộc Roastery blocks (moc-core/blocks) are edited with the same markup and classes as
+ * the front end, so main.css draws them; the rules below only undo editor defaults around them.
+ */
+
+/* Page background of the theme (Storefront's editor colour CSS would paint it white). */
+body { background: var(--bg) !important; color: var(--text); }
+
+/* Section blocks are full width and stacked without gaps, like on the home page. */
+.wp-block[data-type^="moc/"] { max-width: none; margin-top: 0; margin-bottom: 0; }
+.wp-block[data-type="moc/hero-fact"], .wp-block[data-type="moc/testimonial"] { margin: 0; }
+
+/* Empty image: the picker fills the photo area. */
+.hero__media > .components-placeholder, .split__img > .components-placeholder { width: 100%; height: 100%; min-height: 260px; }
+.hero__media > .components-spinner, .split__img > .components-spinner { margin: 40px auto; display: block; }
+
+/* "+" to add a fact / a quote sits in the list like one more item. */
+.hero__facts > .block-list-appender { list-style: none; position: static; margin: 4px 0 0; }
+.quotes > .block-list-appender { position: static; align-self: center; justify-self: start; margin: 0; }
+
+/* Placeholders on the dark newsletter band stay readable. */
+.band [data-rich-text-placeholder]::after { color: rgba(255, 253, 248, .7); }
+
+/* Note under the free shipping bar sample. */
+.moc-block-note { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+/* Newsletter band: canvas button to pick the background photo (Media Library); the photo sits behind the text. */
+.moc-parallax > .moc-media-button { position: absolute; top: 12px; right: 12px; z-index: 3; padding: 6px 12px; border: 1px solid rgba(255, 253, 248, .7); border-radius: 4px; background: rgba(30, 30, 30, .75); color: #fffdf8; font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+.moc-parallax > .moc-media-button:hover, .moc-parallax > .moc-media-button:focus-visible { background: #1e1e1e; outline: 2px solid #fffdf8; outline-offset: 1px; }

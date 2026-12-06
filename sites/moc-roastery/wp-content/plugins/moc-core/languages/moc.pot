@@ -1,0 +1,1133 @@
+# Copyright (C) 2026 Mộc Roastery (portfolio demo)
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mộc Roastery Core 0.9.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/moc-core\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T10:30:32+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: moc\n"
+
+#. Plugin Name of the plugin
+#: moc-core.php
+msgid "Mộc Roastery Core"
+msgstr ""
+
+#. Description of the plugin
+#: moc-core.php
+msgid "Site logic for Mộc Roastery: safe WooCommerce defaults for the local SQLite install, product brew-guide meta, shortcodes, shop filters, forms and Inquiries. Kept out of the theme so data and behaviour survive a theme switch."
+msgstr ""
+
+#. Author of the plugin
+#: moc-core.php
+msgid "Mộc Roastery (portfolio demo)"
+msgstr ""
+
+#: includes/blocks.php:87
+#: includes/site-settings.php:387
+msgid "Mộc Roastery"
+msgstr ""
+
+#. translators: %s: the free shipping minimum (inserted value, e.g. $50).
+#: includes/blocks.php:120
+#, php-format
+msgid "Free shipping on orders over %s"
+msgstr ""
+
+#: includes/brew-guide-tab.php:42
+#: includes/meta-boxes.php:119
+msgid "Brew guide"
+msgstr ""
+
+#: includes/brew-guide-tab.php:62
+#: includes/meta-boxes.php:22
+msgid "Method"
+msgstr ""
+
+#: includes/brew-guide-tab.php:63
+#: includes/meta-boxes.php:27
+msgid "Ratio"
+msgstr ""
+
+#: includes/brew-guide-tab.php:64
+msgid "Water"
+msgstr ""
+
+#: includes/brew-guide-tab.php:65
+msgid "Time"
+msgstr ""
+
+#: includes/brew-guide-tab.php:68
+msgid "How we brew it"
+msgstr ""
+
+#: includes/brew-guide-tab.php:85
+msgid "Grind:"
+msgstr ""
+
+#: includes/form-contact.php:48
+msgid "Send us a message"
+msgstr ""
+
+#: includes/form-contact.php:49
+msgid "Fields marked * are required."
+msgstr ""
+
+#: includes/form-contact.php:59
+#: includes/form-contact.php:244
+#: includes/inquiry.php:130
+#: includes/inquiry.php:217
+#: blocks/testimonial/index.js:40
+msgid "Name"
+msgstr ""
+
+#: includes/form-contact.php:74
+#: includes/form-contact.php:245
+#: includes/form-newsletter.php:133
+#: includes/inquiry.php:131
+#: includes/inquiry.php:218
+#: includes/setting-tokens.php:62
+#: includes/site-settings.php:326
+msgid "Email"
+msgstr ""
+
+#: includes/form-contact.php:92
+#: includes/form-contact.php:246
+#: includes/inquiry.php:132
+msgid "Topic"
+msgstr ""
+
+#: includes/form-contact.php:102
+#: includes/form-contact.php:247
+#: includes/inquiry.php:133
+#: includes/site-settings.php:316
+msgid "Message"
+msgstr ""
+
+#: includes/form-contact.php:107
+msgid "20 to 2,000 characters. For an order, please add the order number."
+msgstr ""
+
+#: includes/form-contact.php:119
+msgid "I agree to the"
+msgstr ""
+
+#: includes/form-contact.php:119
+msgid "and that you may store my message to reply to me."
+msgstr ""
+
+#: includes/form-contact.php:127
+msgid "Send message"
+msgstr ""
+
+#: includes/form-contact.php:157
+msgid "Please enter your name."
+msgstr ""
+
+#: includes/form-contact.php:159
+msgid "Your name should be between 2 and 80 characters."
+msgstr ""
+
+#: includes/form-contact.php:163
+#: includes/form-newsletter.php:94
+msgid "Please enter your email address."
+msgstr ""
+
+#: includes/form-contact.php:165
+#: includes/form-newsletter.php:98
+msgid "Please enter a valid email address, like name@example.com."
+msgstr ""
+
+#: includes/form-contact.php:170
+msgid "Please write a message."
+msgstr ""
+
+#: includes/form-contact.php:172
+msgid "Your message is a little short – please use at least 20 characters."
+msgstr ""
+
+#: includes/form-contact.php:174
+msgid "Your message is too long – please keep it under 2,000 characters."
+msgstr ""
+
+#: includes/form-contact.php:178
+msgid "Please agree to the Privacy Policy so we can store your message."
+msgstr ""
+
+#. translators: %s: sender name.
+#: includes/form-contact.php:224
+#, php-format
+msgid "Contact message from %s"
+msgstr ""
+
+#. translators: %s: sender name.
+#: includes/form-contact.php:242
+#, php-format
+msgid "New contact message from %s"
+msgstr ""
+
+#: includes/form-contact.php:248
+#: includes/form-newsletter.php:134
+msgid "Admin"
+msgstr ""
+
+#: includes/form-helpers.php:369
+msgid "Your session has expired. Please check your details and send the form again."
+msgstr ""
+
+#: includes/form-helpers.php:370
+msgid "That was quick! Please wait a few seconds and send the form again."
+msgstr ""
+
+#: includes/form-helpers.php:371
+msgid "Too many messages from your connection. Please wait ten minutes and try again."
+msgstr ""
+
+#: includes/form-helpers.php:372
+msgid "Sorry, your message could not be saved. Please try again later."
+msgstr ""
+
+#. translators: %s: site URL.
+#: includes/form-helpers.php:531
+#, php-format
+msgid "Sent by the form on %s"
+msgstr ""
+
+#: includes/form-helpers.php:591
+msgid "Leave this field empty"
+msgstr ""
+
+#: includes/form-helpers.php:614
+msgid "Please check the fields marked below and try again."
+msgstr ""
+
+#: includes/form-helpers.php:766
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/form-newsletter.php:30
+msgid "Email address"
+msgstr ""
+
+#: includes/form-newsletter.php:32
+msgid "you@example.com"
+msgstr ""
+
+#: includes/form-newsletter.php:33
+msgid "Subscribe"
+msgstr ""
+
+#: includes/form-newsletter.php:38
+msgid "We’ll only use your email to send the newsletter."
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/form-newsletter.php:117
+#, php-format
+msgid "Subscriber %s"
+msgstr ""
+
+#: includes/form-newsletter.php:124
+msgid "Sorry, we could not save your sign-up. Please try again later."
+msgstr ""
+
+#: includes/form-newsletter.php:131
+msgid "New subscriber"
+msgstr ""
+
+#. translators: %s: amount still needed, e.g. $20.00.
+#: includes/free-shipping-bar.php:204
+#, php-format
+msgid "You're %s away from free shipping."
+msgstr ""
+
+#: includes/free-shipping-bar.php:207
+msgid "You've unlocked free shipping."
+msgstr ""
+
+#: includes/hardening.php:81
+msgid "If an account matches the username or email address you entered, we have sent it a link to reset the password. It can take a few minutes to arrive – please check your spam folder too, and wait at least 10 minutes before asking for another link."
+msgstr ""
+
+#: includes/hardening.php:95
+msgid "Check your email."
+msgstr ""
+
+#: includes/inquiry.php:23
+msgid "Contact"
+msgstr ""
+
+#: includes/inquiry.php:24
+msgid "Newsletter"
+msgstr ""
+
+#: includes/inquiry.php:62
+#: includes/inquiry.php:64
+msgid "Inquiries"
+msgstr ""
+
+#: includes/inquiry.php:63
+#: includes/inquiry.php:215
+msgid "Inquiry"
+msgstr ""
+
+#: includes/inquiry.php:65
+msgid "All inquiries"
+msgstr ""
+
+#: includes/inquiry.php:66
+#: includes/inquiry.php:312
+msgid "Inquiry details"
+msgstr ""
+
+#: includes/inquiry.php:67
+msgid "View inquiry"
+msgstr ""
+
+#: includes/inquiry.php:68
+msgid "Search inquiries"
+msgstr ""
+
+#: includes/inquiry.php:69
+msgid "No inquiries yet."
+msgstr ""
+
+#: includes/inquiry.php:70
+msgid "No inquiries in the trash."
+msgstr ""
+
+#: includes/inquiry.php:129
+#: includes/inquiry.php:216
+msgid "Type"
+msgstr ""
+
+#: includes/inquiry.php:134
+msgid "Consent given"
+msgstr ""
+
+#: includes/inquiry.php:135
+msgid "Sent without JavaScript"
+msgstr ""
+
+#: includes/inquiry.php:201
+msgid "Yes – the time check could not run, honeypot and rate limit applied"
+msgstr ""
+
+#: includes/inquiry.php:219
+msgid "Date"
+msgstr ""
+
+#: includes/inquiry.php:277
+msgid "Filter by type"
+msgstr ""
+
+#: includes/inquiry.php:279
+msgid "All types"
+msgstr ""
+
+#: includes/inquiry.php:336
+msgid "Sent through the site form. These details are read-only."
+msgstr ""
+
+#: includes/meta-boxes.php:24
+msgid "V60 pour-over"
+msgstr ""
+
+#: includes/meta-boxes.php:29
+msgid "1:16 (15 g coffee to 240 g water)"
+msgstr ""
+
+#: includes/meta-boxes.php:32
+msgid "Water temperature"
+msgstr ""
+
+#: includes/meta-boxes.php:34
+msgid "93 °C"
+msgstr ""
+
+#: includes/meta-boxes.php:37
+msgid "Grind"
+msgstr ""
+
+#: includes/meta-boxes.php:39
+msgid "Medium-fine, like table salt"
+msgstr ""
+
+#: includes/meta-boxes.php:42
+msgid "Brew time"
+msgstr ""
+
+#: includes/meta-boxes.php:44
+msgid "2:45 – 3:15"
+msgstr ""
+
+#: includes/meta-boxes.php:47
+msgid "Steps (one per line)"
+msgstr ""
+
+#: includes/meta-boxes.php:49
+msgid ""
+"Rinse the filter\n"
+"Bloom 30 s with 45 g water"
+msgstr ""
+
+#: includes/meta-boxes.php:131
+msgid "Shown as the \"Brew guide\" tab on the product page when at least one field is filled in."
+msgstr ""
+
+#: includes/prices.php:34
+msgid "From"
+msgstr ""
+
+#: includes/seo-fields.php:51
+msgid "SEO title"
+msgstr ""
+
+#: includes/seo-fields.php:52
+msgid "Meta description"
+msgstr ""
+
+#: includes/seo-fields.php:150
+msgid "SEO"
+msgstr ""
+
+#: includes/seo-fields.php:165
+msgid "Leave a field empty to use the automatic value shown in grey."
+msgstr ""
+
+#. translators: 1: characters typed, 2: maximum.
+#: includes/seo-fields.php:182
+#: assets/js/seo-box.js:19
+#, php-format,js-format
+msgid "%1$d / %2$d characters"
+msgstr ""
+
+#. translators: 1: search terms, 2: site name.
+#: includes/seo.php:97
+#, php-format
+msgid "Search results for \"%1$s\" at %2$s."
+msgstr ""
+
+#. translators: 1: site name, 2: city of the roastery (Settings › Mộc Roastery), e.g. Da Lat.
+#: includes/seo.php:102
+#, php-format
+msgid "Shop small-batch Vietnamese coffee beans, drip bags, brewing gear and gift combos from %1$s, roasted in %2$s."
+msgstr ""
+
+#. translators: 1: term name, e.g. "Light", 2: site name, 3: handling time, e.g. "48 hours", 4: city of the roastery, e.g. Da Lat.
+#: includes/seo.php:110
+#, php-format
+msgid "%1$s – coffee and brewing gear from %2$s, roasted in small batches in %4$s and shipped within %3$s."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/seo.php:115
+#, php-format
+msgid "This page could not be found at %s. Search the shop or go back to the home page."
+msgstr ""
+
+#. translators: 1: author name, 2: site name.
+#: includes/seo.php:120
+#, php-format
+msgid "Posts by %1$s at %2$s."
+msgstr ""
+
+#. translators: 1: term name, e.g. "Light", 2: attribute name, e.g. "Roast".
+#: includes/seo.php:150
+#, php-format
+msgctxt "attribute archive: term then attribute"
+msgid "%1$s %2$s"
+msgstr ""
+
+#: includes/setting-tokens.php:43
+msgid "Free shipping minimum"
+msgstr ""
+
+#. translators: %s: shipping zone name, e.g. United States.
+#: includes/setting-tokens.php:52
+#, php-format
+msgid "Free shipping minimum – %s"
+msgstr ""
+
+#. translators: %s: shipping zone name, e.g. United States.
+#: includes/setting-tokens.php:52
+msgid "Other locations"
+msgstr ""
+
+#: includes/setting-tokens.php:58
+#: includes/site-settings.php:319
+msgid "Handling time"
+msgstr ""
+
+#: includes/setting-tokens.php:66
+msgid "Address"
+msgstr ""
+
+#: includes/setting-tokens.php:70
+#: includes/site-settings.php:330
+msgid "Opening hours"
+msgstr ""
+
+#: includes/setting-tokens.php:263
+msgid "Description"
+msgstr ""
+
+#: includes/setting-tokens.php:279
+msgid "Shown at the top of the category page. Highlighted values (such as the handling time) update automatically from Site settings."
+msgstr ""
+
+#: includes/setting-tokens.php:377
+msgid "Updates automatically from Site settings"
+msgstr ""
+
+#: includes/shop-filter.php:39
+msgid "Product type"
+msgstr ""
+
+#: includes/shop-filter.php:43
+msgid "Origin"
+msgstr ""
+
+#: includes/shop-filter.php:47
+msgid "Roast"
+msgstr ""
+
+#: includes/shop-filter.php:51
+msgid "Brew method"
+msgstr ""
+
+#: includes/shop-filter.php:80
+msgid "Featured"
+msgstr ""
+
+#: includes/shop-filter.php:81
+msgid "Price: low to high"
+msgstr ""
+
+#: includes/shop-filter.php:82
+msgid "Price: high to low"
+msgstr ""
+
+#. translators: Default announcement bar message; keep the shortcode, it prints the free shipping minimum.
+#: includes/site-settings.php:41
+msgid "Free shipping on orders over [moc_free_shipping_threshold]"
+msgstr ""
+
+#. translators: Default second announcement message; keep the shortcode, it prints the handling time.
+#: includes/site-settings.php:43
+msgid "Roasted in Da Lat, packed within [moc_handling_time]"
+msgstr ""
+
+#: includes/site-settings.php:45
+msgid "48 hours"
+msgstr ""
+
+#. translators: Default thank-you message after an order; keep the shortcode, it prints the handling time.
+#: includes/site-settings.php:47
+msgid "Thank you – your order has been received. We roast to order and pack within [moc_handling_time]."
+msgstr ""
+
+#: includes/site-settings.php:48
+msgid "Fresh beans are roasted every week in Da Lat. Start with one of our favourites."
+msgstr ""
+
+#: includes/site-settings.php:52
+msgid "Order question"
+msgstr ""
+
+#: includes/site-settings.php:53
+msgid "Wholesale"
+msgstr ""
+
+#: includes/site-settings.php:54
+msgid "Brewing help"
+msgstr ""
+
+#: includes/site-settings.php:55
+msgid "Other"
+msgstr ""
+
+#: includes/site-settings.php:58
+msgid "We reply within one working day."
+msgstr ""
+
+#: includes/site-settings.php:59
+msgid "Thank you – your message has been sent. We will reply within one working day."
+msgstr ""
+
+#: includes/site-settings.php:60
+msgid "You’re on the list. Thank you for subscribing!"
+msgstr ""
+
+#: includes/site-settings.php:65
+msgid "Tuesday to Sunday, 8:00 to 17:00"
+msgstr ""
+
+#: includes/site-settings.php:66
+msgid "Small-batch coffee roasted in Da Lat. Bought directly from farms across Vietnam’s highlands, roasted to order, shipped fresh."
+msgstr ""
+
+#: includes/site-settings.php:313
+msgid "You can use [moc_free_shipping_threshold] and [moc_handling_time] here."
+msgstr ""
+
+#: includes/site-settings.php:315
+msgid "Show the announcement bar"
+msgstr ""
+
+#: includes/site-settings.php:317
+msgid "Second message"
+msgstr ""
+
+#: includes/site-settings.php:317
+msgid "Shown after the message on wider screens. Leave empty to hide."
+msgstr ""
+
+#: includes/site-settings.php:318
+msgid "Link (optional)"
+msgstr ""
+
+#: includes/site-settings.php:318
+msgid "Makes the message a link, e.g. to a sale category or /shipping-returns/."
+msgstr ""
+
+#: includes/site-settings.php:319
+msgid "How long until an order leaves the roastery, e.g. \"48 hours\". Used in the announcement bar, product pages, the order thank-you message and [moc_handling_time]."
+msgstr ""
+
+#: includes/site-settings.php:320
+msgid "Order thank-you message"
+msgstr ""
+
+#: includes/site-settings.php:320
+msgid "First line of the order confirmation page."
+msgstr ""
+
+#: includes/site-settings.php:321
+msgid "Empty cart message"
+msgstr ""
+
+#: includes/site-settings.php:321
+msgid "Shown under “Your cart is currently empty”, above the best sellers."
+msgstr ""
+
+#: includes/site-settings.php:322
+msgid "Contact form topics"
+msgstr ""
+
+#: includes/site-settings.php:322
+msgid "One topic per line (1 to 12 topics, up to 60 characters each), in the order of the drop-down. The first one is preselected."
+msgstr ""
+
+#: includes/site-settings.php:323
+msgid "Reply-time promise"
+msgstr ""
+
+#: includes/site-settings.php:323
+msgid "Shown under the contact form heading, after “Fields marked * are required.”"
+msgstr ""
+
+#: includes/site-settings.php:324
+msgid "Contact form thank-you message"
+msgstr ""
+
+#: includes/site-settings.php:324
+msgid "Shown after a message has been sent."
+msgstr ""
+
+#: includes/site-settings.php:325
+msgid "Newsletter thank-you message"
+msgstr ""
+
+#: includes/site-settings.php:325
+msgid "Shown after a newsletter sign-up."
+msgstr ""
+
+#: includes/site-settings.php:326
+msgid "Shown with [moc_email] (Contact page) and in the search engine data."
+msgstr ""
+
+#: includes/site-settings.php:327
+msgid "Street address"
+msgstr ""
+
+#: includes/site-settings.php:328
+#: blocks/testimonial/index.js:48
+msgid "City"
+msgstr ""
+
+#: includes/site-settings.php:329
+msgid "Country code"
+msgstr ""
+
+#: includes/site-settings.php:329
+msgid "Two letters, e.g. VN. The full address is printed with [moc_address]."
+msgstr ""
+
+#: includes/site-settings.php:330
+msgid "Printed with [moc_hours]."
+msgstr ""
+
+#: includes/site-settings.php:331
+msgid "Footer introduction"
+msgstr ""
+
+#: includes/site-settings.php:331
+msgid "Short paragraph under the logo in the footer. Links, bold and italic are allowed."
+msgstr ""
+
+#: includes/site-settings.php:353
+msgid "Announcement bar"
+msgstr ""
+
+#: includes/site-settings.php:354
+msgid "Orders"
+msgstr ""
+
+#: includes/site-settings.php:355
+msgid "Forms"
+msgstr ""
+
+#: includes/site-settings.php:356
+msgid "Contact and footer"
+msgstr ""
+
+#: includes/site-settings.php:386
+msgid "Mộc Roastery settings"
+msgstr ""
+
+#: includes/site-settings.php:464
+msgid "Business details used across the shop. The free shipping minimum comes from WooCommerce › Settings › Shipping › (zone) › Free shipping › Minimum order amount. Home page sections are blocks: edit Pages › Home (click any text to change it), or add them to any page from the “Mộc Roastery” block category."
+msgstr ""
+
+#: includes/site-settings.php:499
+msgid "The announcement link is not a valid web address; the previous value was kept."
+msgstr ""
+
+#: includes/site-settings.php:506
+msgid "The email address is not valid; the previous value was kept."
+msgstr ""
+
+#: includes/site-settings.php:514
+msgid "Unknown country code; the previous value was kept."
+msgstr ""
+
+#: includes/site-settings.php:522
+msgid "The contact form needs 1 to 12 topics, one per line; the previous list was kept."
+msgstr ""
+
+#: assets/js/setting-token.js:27
+#: assets/js/setting-token.js:89
+msgid "Value from Site settings"
+msgstr ""
+
+#: assets/js/setting-token.js:67
+#: blocks/free-shipping-bar/index.js:38
+#: blocks/hero-fact/index.js:56
+msgid "Edit shipping zone"
+msgstr ""
+
+#: assets/js/setting-token.js:68
+#: blocks/contact-form/index.js:30
+#: blocks/hero-fact/index.js:56
+#: blocks/newsletter-form/index.js:29
+#: blocks/newsletter/index.js:41
+msgid "Edit in Site settings"
+msgstr ""
+
+#: assets/js/setting-token.js:90
+msgid "Updates automatically from Site settings. To remove it, press Backspace or Delete next to it."
+msgstr ""
+
+#. translators: 1: name of the value, 2: current value.
+#: assets/js/setting-token.js:107
+#, js-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: assets/js/setting-token.js:109
+msgid "not set"
+msgstr ""
+
+#: assets/js/setting-token.js:134
+msgid "Insert value from Site settings"
+msgstr ""
+
+#: blocks/best-sellers-grid/index.js:25
+#: blocks/best-sellers/index.js:33
+msgid "Products"
+msgstr ""
+
+#: blocks/best-sellers-grid/index.js:27
+#: blocks/best-sellers/index.js:35
+msgid "Number of products"
+msgstr ""
+
+#: blocks/best-sellers-grid/index.js:35
+#: blocks/best-sellers/index.js:44
+msgid "The products, photos and prices come from WooCommerce and update automatically."
+msgstr ""
+
+#: blocks/best-sellers-grid/index.js:37
+#: blocks/best-sellers/index.js:46
+msgid "Edit products"
+msgstr ""
+
+#: blocks/best-sellers/index.js:26
+msgid "Link of \"View all\""
+msgstr ""
+
+#: blocks/best-sellers/index.js:36
+msgid "Best sellers first (by number of sales)."
+msgstr ""
+
+#: blocks/best-sellers/index.js:64
+#: blocks/newsletter/index.js:74
+#: blocks/story/index.js:66
+#: blocks/testimonials/index.js:51
+msgid "Small label…"
+msgstr ""
+
+#: blocks/best-sellers/index.js:71
+#: blocks/testimonials/index.js:58
+msgid "Section heading…"
+msgstr ""
+
+#: blocks/best-sellers/index.js:82
+msgid "Link text…"
+msgstr ""
+
+#: blocks/child-pages/index.js:26
+msgid "This page"
+msgstr ""
+
+#: blocks/child-pages/index.js:38
+msgid "Child pages"
+msgstr ""
+
+#: blocks/child-pages/index.js:40
+msgid "List the child pages of"
+msgstr ""
+
+#: blocks/child-pages/index.js:47
+msgid "Show each page’s excerpt"
+msgstr ""
+
+#: blocks/child-pages/index.js:48
+msgid "Pages › Edit › Excerpt of each child page."
+msgstr ""
+
+#: blocks/contact-form/index.js:26
+msgid "Contact form"
+msgstr ""
+
+#: blocks/contact-form/index.js:28
+msgid "This form is shared by the whole site. Topics, the reply-time promise and the thank-you message are edited in Settings › Mộc Roastery; messages are saved in Inquiries."
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:28
+msgid "Free shipping bar"
+msgstr ""
+
+#. translators: %s: free shipping minimum, e.g. $50.
+#: blocks/free-shipping-bar/index.js:33
+#, js-format
+msgid "Free shipping minimum: %s. Change it in WooCommerce › Settings › Shipping › (zone) › Free shipping › Minimum order amount."
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:36
+msgid "No Free shipping method with a minimum order amount is enabled, so the bar stays hidden. Set one in WooCommerce › Settings › Shipping."
+msgstr ""
+
+#. translators: %s: amount still needed, e.g. $20.
+#: blocks/free-shipping-bar/index.js:54
+#, js-format
+msgid "You're <strong>%s</strong> away from free shipping."
+msgstr ""
+
+#: blocks/free-shipping-bar/index.js:61
+msgid "Preview with a sample cart. Visitors see their own cart total; the bar is hidden while the cart is empty."
+msgstr ""
+
+#: blocks/hero-fact/index.js:16
+msgid "Flame (roasting)"
+msgstr ""
+
+#: blocks/hero-fact/index.js:17
+msgid "Truck (shipping)"
+msgstr ""
+
+#: blocks/hero-fact/index.js:18
+msgid "Leaf (farms)"
+msgstr ""
+
+#: blocks/hero-fact/index.js:19
+msgid "Check mark"
+msgstr ""
+
+#: blocks/hero-fact/index.js:20
+msgid "Coffee cup"
+msgstr ""
+
+#: blocks/hero-fact/index.js:21
+msgid "Clock"
+msgstr ""
+
+#: blocks/hero-fact/index.js:22
+msgid "Water drop"
+msgstr ""
+
+#: blocks/hero-fact/index.js:23
+msgid "Map pin"
+msgstr ""
+
+#: blocks/hero-fact/index.js:24
+msgid "Scale"
+msgstr ""
+
+#: blocks/hero-fact/index.js:25
+msgid "Timer"
+msgstr ""
+
+#: blocks/hero-fact/index.js:26
+msgid "Price tag"
+msgstr ""
+
+#: blocks/hero-fact/index.js:27
+msgid "Thermometer"
+msgstr ""
+
+#: blocks/hero-fact/index.js:28
+msgid "Lock"
+msgstr ""
+
+#: blocks/hero-fact/index.js:29
+msgid "Envelope"
+msgstr ""
+
+#: blocks/hero-fact/index.js:44
+#: blocks/hero-fact/index.js:46
+msgid "Icon"
+msgstr ""
+
+#: blocks/hero-fact/index.js:54
+msgid "The highlighted value comes from the shop settings and updates automatically. Insert another one with the toolbar button “Insert value from Site settings”."
+msgstr ""
+
+#: blocks/hero-fact/index.js:66
+msgid "Short fact, e.g. Roasted to order…"
+msgstr ""
+
+#: blocks/hero/index.js:18
+msgid "Roasted to order, never from a shelf"
+msgstr ""
+
+#: blocks/hero/index.js:20
+msgid "Free shipping on every order over the minimum"
+msgstr ""
+
+#: blocks/hero/index.js:21
+msgid "Bought directly from the farms we visit"
+msgstr ""
+
+#: blocks/hero/index.js:51
+msgid "Link of the first button"
+msgstr ""
+
+#: blocks/hero/index.js:52
+msgid "Link of the second button"
+msgstr ""
+
+#: blocks/hero/index.js:58
+#: blocks/story/index.js:34
+msgid "Replace photo"
+msgstr ""
+
+#: blocks/hero/index.js:59
+#: blocks/story/index.js:35
+msgid "Add photo"
+msgstr ""
+
+#: blocks/hero/index.js:68
+msgid "Hero settings"
+msgstr ""
+
+#: blocks/hero/index.js:70
+msgid "Heading level"
+msgstr ""
+
+#: blocks/hero/index.js:71
+msgid "H1 on the home page. Choose H2 when the page already has a title."
+msgstr ""
+
+#: blocks/hero/index.js:81
+msgid "Load the photo first"
+msgstr ""
+
+#: blocks/hero/index.js:82
+msgid "On for a hero at the top of the page: the photo is fetched first and never lazy-loaded (faster page)."
+msgstr ""
+
+#: blocks/hero/index.js:101
+msgid "Small label above the heading…"
+msgstr ""
+
+#: blocks/hero/index.js:102
+msgid "Label above the heading"
+msgstr ""
+
+#: blocks/hero/index.js:109
+#: blocks/newsletter/index.js:81
+#: blocks/story/index.js:73
+msgid "Heading…"
+msgstr ""
+
+#: blocks/hero/index.js:116
+msgid "Short introduction…"
+msgstr ""
+
+#: blocks/hero/index.js:129
+#: blocks/story/index.js:96
+msgid "Button text…"
+msgstr ""
+
+#: blocks/hero/index.js:130
+msgid "First button text"
+msgstr ""
+
+#: blocks/hero/index.js:142
+msgid "Second button…"
+msgstr ""
+
+#: blocks/hero/index.js:143
+msgid "Second button text"
+msgstr ""
+
+#: blocks/hero/index.js:154
+msgid "Hero photo"
+msgstr ""
+
+#: blocks/newsletter-form/index.js:25
+msgid "Newsletter form"
+msgstr ""
+
+#: blocks/newsletter-form/index.js:27
+msgid "Sign-ups are saved in Inquiries (type: newsletter). The form works the same on every page; the success message is edited in Settings › Mộc Roastery."
+msgstr ""
+
+#: blocks/newsletter/index.js:27
+msgid "Replace background photo"
+msgstr ""
+
+#: blocks/newsletter/index.js:28
+#: blocks/newsletter/index.js:60
+msgid "Add background photo"
+msgstr ""
+
+#: blocks/newsletter/index.js:37
+msgid "Newsletter band"
+msgstr ""
+
+#: blocks/newsletter/index.js:39
+msgid "Eyebrow, heading and text are typed on the page. The sign-up form is shared by the whole site: sign-ups are saved in Inquiries, the thank-you message is edited in Settings › Mộc Roastery › Forms."
+msgstr ""
+
+#: blocks/newsletter/index.js:44
+msgid "Show the sign-up form"
+msgstr ""
+
+#: blocks/newsletter/index.js:50
+msgid "Anchor (for links like /#newsletter)"
+msgstr ""
+
+#: blocks/newsletter/index.js:60
+msgid "Change background photo"
+msgstr ""
+
+#: blocks/newsletter/index.js:87
+msgid "Short text…"
+msgstr ""
+
+#: blocks/shared.js:188
+msgid "Replace image"
+msgstr ""
+
+#: blocks/shared.js:188
+msgid "Add image"
+msgstr ""
+
+#: blocks/shared.js:197
+msgid "Remove image"
+msgstr ""
+
+#: blocks/shared.js:220
+msgid "Upload a photo or pick one from the Media Library."
+msgstr ""
+
+#. translators: %s: name of the photo, e.g. Hero photo.
+#: blocks/shared.js:243
+#, js-format
+msgid "%s – click to choose another image from the Media Library"
+msgstr ""
+
+#: blocks/shared.js:244
+msgid "Image"
+msgstr ""
+
+#: blocks/shared.js:257
+msgid "Click to replace the image"
+msgstr ""
+
+#: blocks/shared.js:313
+msgid "Alternative text"
+msgstr ""
+
+#: blocks/shared.js:314
+msgid "Describe the photo for people who cannot see it. Empty = the text saved in the Media Library."
+msgstr ""
+
+#: blocks/shared.js:350
+msgid "Open settings"
+msgstr ""
+
+#: blocks/story/index.js:29
+msgid "Button link"
+msgstr ""
+
+#: blocks/story/index.js:43
+msgid "Photo"
+msgstr ""
+
+#: blocks/story/index.js:54
+msgid "Story photo"
+msgstr ""
+
+#: blocks/story/index.js:80
+msgid "First paragraph (larger text)…"
+msgstr ""
+
+#: blocks/story/index.js:86
+msgid "Second paragraph…"
+msgstr ""
+
+#: blocks/testimonial/index.js:29
+msgid "What the customer said…"
+msgstr ""
+
+#: blocks/testimonials/index.js:16
+msgid "The Da Lat Honey tastes like orange blossom in a V60."
+msgstr ""
+
+#: blocks/testimonials/index.js:17
+msgid "Fresh, roasted date on the bag, arrived in four days."
+msgstr ""
+
+#: blocks/testimonials/index.js:18
+msgid "Finally a phin blend that is dark without the bitterness."
+msgstr ""

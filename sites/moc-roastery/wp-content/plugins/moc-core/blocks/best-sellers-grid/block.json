@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moc/best-sellers-grid",
+	"title": "Best-selling products",
+	"category": "moc-roastery",
+	"icon": "products",
+	"description": "Grid of the best-selling products (product cards like in the shop), without a heading. Same as the [moc_best_sellers] shortcode.",
+	"keywords": [ "products", "grid", "best sellers", "moc" ],
+	"textdomain": "moc",
+	"attributes": {
+		"count": { "type": "number", "default": 4 }
+	},
+	"supports": { "html": false, "className": false, "customClassName": false },
+	"example": { "attributes": { "count": 2 } },
+	"editorScript": "moc-block-best-sellers-grid"
+}

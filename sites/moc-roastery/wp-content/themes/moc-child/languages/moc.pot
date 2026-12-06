@@ -1,0 +1,627 @@
+# Copyright (C) 2026 Mộc Roastery (portfolio demo)
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mộc Roastery Child 0.10.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/moc-child\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T08:56:23+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: moc\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Mộc Roastery Child"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Hand-coded Storefront child theme for Mộc Roastery, a small-batch Vietnamese specialty coffee shop built on WooCommerce. Portfolio demo website – not a real business."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Mộc Roastery (portfolio demo)"
+msgstr ""
+
+#: 404.php:15
+msgid "This page has gone cold."
+msgstr ""
+
+#: 404.php:16
+msgid "We couldn’t find what you were looking for. Try a search, or head back and pour yourself something fresh."
+msgstr ""
+
+#: 404.php:17
+msgid "Search our products"
+msgstr ""
+
+#: 404.php:18
+msgid "Back to home"
+msgstr ""
+
+#: 404.php:23
+msgid "Maybe one of these?"
+msgstr ""
+
+#: footer.php:28
+msgid "Policies"
+msgstr ""
+
+#: footer.php:38
+msgid "Small-batch coffee roasted in Da Lat. Bought directly from farms across Vietnam’s highlands, roasted to order, shipped fresh."
+msgstr ""
+
+#: footer.php:45
+msgid "Shop"
+msgstr ""
+
+#: footer.php:65
+msgid "Learn"
+msgstr ""
+
+#: footer.php:94
+msgid "Customer care"
+msgstr ""
+
+#: footer.php:110
+msgid "Portfolio demo website – not a real business"
+msgstr ""
+
+#: functions.php:36
+msgid "Footer (policies)"
+msgstr ""
+
+#: functions.php:37
+msgid "Footer – Learn column"
+msgstr ""
+
+#: header.php:26
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:31
+msgid "Announcement"
+msgstr ""
+
+#: header.php:48
+msgid "Secure checkout"
+msgstr ""
+
+#: header.php:51
+msgid "Primary"
+msgstr ""
+
+#: header.php:68
+#: inc/template-functions.php:315
+msgid "Search products"
+msgstr ""
+
+#: header.php:73
+msgid "My account"
+msgstr ""
+
+#: header.php:78
+msgid "Your cart"
+msgstr ""
+
+#: header.php:85
+msgid "Menu"
+msgstr ""
+
+#: header.php:86
+msgid "Mobile"
+msgstr ""
+
+#: header.php:98
+msgid "My Account"
+msgstr ""
+
+#: inc/checkout.php:26
+msgid "House number and street name"
+msgstr ""
+
+#: inc/checkout.php:51
+msgid "For your order confirmation"
+msgstr ""
+
+#: inc/checkout.php:56
+msgid "Phone"
+msgstr ""
+
+#: inc/checkout.php:57
+msgid "For delivery questions"
+msgstr ""
+
+#: inc/checkout.php:60
+#: inc/checkout.php:81
+msgid "Delivery notes"
+msgstr ""
+
+#: inc/checkout.php:61
+msgid "Notes about your delivery, e.g. leave the parcel with the front desk."
+msgstr ""
+
+#: inc/checkout.php:83
+msgid "Contact and delivery"
+msgstr ""
+
+#: inc/checkout.php:85
+msgid "Enter code"
+msgstr ""
+
+#: inc/checkout.php:88
+msgid "Coupon code"
+msgstr ""
+
+#: inc/checkout.php:91
+msgid "Log in"
+msgstr ""
+
+#: inc/checkout.php:153
+msgid "Discount"
+msgstr ""
+
+#: inc/checkout.php:160
+msgid "Shipping"
+msgstr ""
+
+#: inc/checkout.php:191
+msgid "Back to cart"
+msgstr ""
+
+#: inc/checkout.php:193
+msgid "Show order summary"
+msgstr ""
+
+#: inc/checkout.php:241
+msgid "Secure checkout · test mode demo, no real payment"
+msgstr ""
+
+#: inc/checkout.php:251
+msgid "Secure checkout · test mode demo"
+msgstr ""
+
+#. translators: %s: handling time from Settings › Mộc Roastery, e.g. "48 hours".
+#: inc/checkout.php:263
+#, php-format
+msgid "Thank you – your order has been received. We roast to order and pack within %s."
+msgstr ""
+
+#: inc/checkout.php:286
+msgid "While your coffee is on its way"
+msgstr ""
+
+#: inc/checkout.php:287
+msgid "Pick a brew guide for the first cup – ratios, water temperature and step-by-step timing."
+msgstr ""
+
+#: inc/checkout.php:311
+msgid "Continue shopping"
+msgstr ""
+
+#: inc/checkout.php:324
+msgid "Fresh beans are roasted every week in Da Lat. Start with one of our favourites."
+msgstr ""
+
+#: inc/checkout.php:329
+#: template-parts/best-sellers.php:22
+msgid "Best sellers"
+msgstr ""
+
+#. translators: %s: field name, e.g. First name.
+#: inc/checkout.php:355
+#, php-format
+msgid "%s is a required field."
+msgstr ""
+
+#. translators: %d: number of fields with an error.
+#: inc/checkout.php:403
+#, php-format
+msgid "Please check the %d highlighted fields below."
+msgstr ""
+
+#: inc/checkout.php:427
+msgid "Shop coffee"
+msgstr ""
+
+#: inc/motion.php:57
+msgid "Back to top"
+msgstr ""
+
+#: inc/motion.php:71
+msgid "Decrease quantity"
+msgstr ""
+
+#: inc/motion.php:85
+msgid "Increase quantity"
+msgstr ""
+
+#: inc/motion.php:102
+msgid "Cart total"
+msgstr ""
+
+#: inc/motion.php:103
+msgid "Total"
+msgstr ""
+
+#: inc/motion.php:104
+msgid "Checkout"
+msgstr ""
+
+#: inc/motion.php:122
+#: inc/motion.php:126
+#: inc/motion.php:128
+msgid "Add to cart"
+msgstr ""
+
+#: inc/motion.php:126
+msgid "Choose options"
+msgstr ""
+
+#. translators: %s: roast level, e.g. Light.
+#: inc/product-card.php:45
+#, php-format
+msgid "%s roast"
+msgstr ""
+
+#: inc/product-card.php:74
+msgid "Sold out"
+msgstr ""
+
+#: inc/product-card.php:90
+msgid "View options"
+msgstr ""
+
+#: inc/product-card.php:93
+msgid "View combo"
+msgstr ""
+
+#. translators: %s: product name.
+#: inc/product-card.php:112
+#, php-format
+msgid "View options for “%s”"
+msgstr ""
+
+#. translators: %s: product name.
+#: inc/product-card.php:116
+#, php-format
+msgid "View the products in “%s”"
+msgstr ""
+
+#: inc/product.php:56
+msgid "Flavor notes"
+msgstr ""
+
+#. translators: %s: free shipping threshold, e.g. $50.
+#: inc/product.php:74
+#: template-parts/hero.php:39
+#, php-format
+msgid "Free shipping on orders over %s"
+msgstr ""
+
+#. translators: %s: handling time from Settings › Mộc Roastery, e.g. "48 hours".
+#: inc/product.php:79
+#, php-format
+msgid "Roasted to order, ships within %s"
+msgstr ""
+
+#. translators: %s: growing regions, e.g. Da Lat.
+#: inc/product.php:81
+#, php-format
+msgid "Grown by smallholders around %s"
+msgstr ""
+
+#. translators: 1: e.g. "Weight", 2: e.g. "Grind".
+#: inc/product.php:125
+#, php-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: %s: option names, e.g. "Weight and Grind".
+#: inc/product.php:127
+#, php-format
+msgid "Choose %s first."
+msgstr ""
+
+#: inc/product.php:157
+msgid "In stock"
+msgstr ""
+
+#: inc/product.php:169
+msgid "You may also like"
+msgstr ""
+
+#: inc/shop.php:90
+msgid "No products found"
+msgstr ""
+
+#: inc/shop.php:91
+msgid "No coffees match these filters. Try removing one, or start again from the full shop."
+msgstr ""
+
+#: inc/shop.php:92
+msgid "Clear all filters"
+msgstr ""
+
+#: inc/shop.php:95
+msgid "Our best sellers"
+msgstr ""
+
+#: inc/shop.php:197
+msgid "Previous"
+msgstr ""
+
+#: inc/shop.php:198
+msgid "Next"
+msgstr ""
+
+#: inc/template-functions.php:90
+msgid "48 hours"
+msgstr ""
+
+#: inc/template-functions.php:132
+msgid ", home"
+msgstr ""
+
+#: inc/template-functions.php:187
+msgid "Cart,"
+msgstr ""
+
+#: inc/template-functions.php:190
+msgid "item,"
+msgid_plural "items,"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-functions.php:192
+msgid "empty,"
+msgstr ""
+
+#. translators: %s: first column heading of a table.
+#: inc/template-functions.php:256
+#, php-format
+msgid "Table: %s"
+msgstr ""
+
+#: inc/template-functions.php:262
+msgid "Table"
+msgstr ""
+
+#: inc/template-functions.php:317
+msgid "e.g. Da Lat Honey"
+msgstr ""
+
+#: inc/template-functions.php:319
+msgid "Search"
+msgstr ""
+
+#: template-parts/best-sellers.php:21
+msgid "Customer favorites"
+msgstr ""
+
+#: template-parts/best-sellers.php:24
+msgid "View all coffee"
+msgstr ""
+
+#: template-parts/hero.php:25
+msgid "Small-batch coffee from Da Lat"
+msgstr ""
+
+#: template-parts/hero.php:26
+msgid "Roasted slow. Poured with care."
+msgstr ""
+
+#: template-parts/hero.php:27
+msgid "Specialty beans bought straight from highland farms, roasted in small batches every week and shipped within two days of the roast."
+msgstr ""
+
+#: template-parts/hero.php:29
+msgid "Shop now"
+msgstr ""
+
+#: template-parts/hero.php:31
+#: template-parts/story.php:39
+msgid "Read our story"
+msgstr ""
+
+#: template-parts/hero.php:35
+msgid "Roasted to order, never from a shelf"
+msgstr ""
+
+#: template-parts/hero.php:42
+msgid "Bought directly from the farms we visit"
+msgstr ""
+
+#: template-parts/newsletter.php:34
+msgid "The Moc letter"
+msgstr ""
+
+#: template-parts/newsletter.php:35
+msgid "Fresh roast dates, brew notes, first pick of new lots."
+msgstr ""
+
+#: template-parts/newsletter.php:36
+msgid "A short note when a new harvest lands. No noise."
+msgstr ""
+
+#: template-parts/newsletter.php:43
+msgid "Email address"
+msgstr ""
+
+#: template-parts/newsletter.php:45
+msgid "you@example.com"
+msgstr ""
+
+#: template-parts/newsletter.php:46
+msgid "Subscribe"
+msgstr ""
+
+#: template-parts/newsletter.php:48
+msgid "We’ll only use your email to send the newsletter."
+msgstr ""
+
+#: template-parts/shop-filter.php:30
+msgid "Product filters"
+msgstr ""
+
+#. translators: %d: number of active filters.
+#: template-parts/shop-filter.php:36
+#, php-format
+msgid "Filters (%d)"
+msgstr ""
+
+#. translators: %d: number of active filters.
+#: template-parts/shop-filter.php:36
+msgid "Filters"
+msgstr ""
+
+#: template-parts/shop-filter.php:76
+msgid "Price"
+msgstr ""
+
+#: template-parts/shop-filter.php:79
+msgid "Min"
+msgstr ""
+
+#: template-parts/shop-filter.php:84
+msgid "Max"
+msgstr ""
+
+#: template-parts/shop-filter.php:91
+msgid "Availability"
+msgstr ""
+
+#: template-parts/shop-filter.php:95
+#: template-parts/shop-filter.php:170
+msgid "In stock only"
+msgstr ""
+
+#: template-parts/shop-filter.php:100
+msgid "Apply filters"
+msgstr ""
+
+#: template-parts/shop-filter.php:101
+msgid "Clear"
+msgstr ""
+
+#: template-parts/shop-filter.php:112
+msgid "Sort products"
+msgstr ""
+
+#: template-parts/shop-filter.php:118
+msgid "Sort"
+msgstr ""
+
+#: template-parts/shop-filter.php:121
+msgid "Product view"
+msgstr ""
+
+#: template-parts/shop-filter.php:122
+msgid "Grid view"
+msgstr ""
+
+#: template-parts/shop-filter.php:123
+msgid "List view"
+msgstr ""
+
+#. translators: %s: number of products.
+#: template-parts/shop-filter.php:134
+#, php-format
+msgid "%s product"
+msgid_plural "%s products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/shop-filter.php:139
+msgid "Active filters"
+msgstr ""
+
+#. translators: %s: filter value, e.g. Light.
+#: template-parts/shop-filter.php:148
+#, php-format
+msgid "Remove filter: %s"
+msgstr ""
+
+#. translators: %s: price range, e.g. $15–$20.
+#: template-parts/shop-filter.php:164
+#, php-format
+msgid "Remove filter: price %s"
+msgstr ""
+
+#: template-parts/shop-filter.php:170
+msgid "Remove filter: In stock only"
+msgstr ""
+
+#: template-parts/shop-filter.php:173
+msgid "Clear all"
+msgstr ""
+
+#: template-parts/shop-filter.php:178
+msgid "Products"
+msgstr ""
+
+#: template-parts/story.php:34
+msgid "How we roast"
+msgstr ""
+
+#: template-parts/story.php:35
+msgid "Twelve kilos at a time, by sound and smell."
+msgstr ""
+
+#: template-parts/story.php:36
+msgid "Every batch is small enough to watch. We roast on Tuesdays and Fridays, rest the beans for three days, and ship the same week, so what reaches your kitchen is still waking up."
+msgstr ""
+
+#: template-parts/story.php:37
+msgid "Our beans come from growers in Da Lat, Buon Ma Thuot, Son La and Khe Sanh whom we pay above the going rate, and whose region is printed on every bag."
+msgstr ""
+
+#: template-parts/testimonials.php:15
+msgid "The Da Lat Honey tastes like orange blossom in a V60."
+msgstr ""
+
+#: template-parts/testimonials.php:16
+msgid "Hannah L."
+msgstr ""
+
+#: template-parts/testimonials.php:17
+msgid "Portland"
+msgstr ""
+
+#: template-parts/testimonials.php:20
+msgid "Fresh, roasted date on the bag, arrived in four days."
+msgstr ""
+
+#: template-parts/testimonials.php:21
+msgid "Marco R."
+msgstr ""
+
+#: template-parts/testimonials.php:22
+msgid "Berlin"
+msgstr ""
+
+#: template-parts/testimonials.php:25
+msgid "Finally a phin blend that is dark without the bitterness."
+msgstr ""
+
+#: template-parts/testimonials.php:26
+msgid "Thu P."
+msgstr ""
+
+#: template-parts/testimonials.php:27
+msgid "Ho Chi Minh City"
+msgstr ""
+
+#: template-parts/testimonials.php:35
+msgid "Kind words"
+msgstr ""
+
+#: template-parts/testimonials.php:36
+msgid "What our customers say"
+msgstr ""

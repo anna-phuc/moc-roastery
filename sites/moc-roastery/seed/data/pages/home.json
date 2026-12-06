@@ -1,0 +1,67 @@
+[
+	{
+		"name": "moc/hero",
+		"attrs": {
+			"eyebrow": "Small-batch coffee from Da Lat",
+			"heading": "Roasted slow. Poured with care.",
+			"level": 1,
+			"lead": "Specialty beans bought straight from highland farms, roasted in small batches every week and shipped within two days of the roast.",
+			"primaryText": "Shop now",
+			"primaryUrl": "{{shop}}",
+			"secondaryText": "Read our story",
+			"secondaryUrl": "{{url:/our-story/}}",
+			"mediaId": "{{image:hero-pour-over}}",
+			"priority": true
+		},
+		"innerBlocks": [
+			{ "name": "moc/hero-fact", "attrs": { "icon": "flame", "text": "Roasted to order, never from a shelf" } },
+			{ "name": "moc/hero-fact", "attrs": { "icon": "truck", "text": "Free shipping on orders over {{token:free_shipping_threshold}}" } },
+			{ "name": "moc/hero-fact", "attrs": { "icon": "leaf", "text": "Bought directly from the farms we visit" } }
+		]
+	},
+	{
+		"name": "moc/best-sellers",
+		"attrs": {
+			"eyebrow": "Customer favorites",
+			"heading": "Best sellers",
+			"linkText": "View all coffee",
+			"linkUrl": "{{shop}}",
+			"count": 4
+		}
+	},
+	{
+		"name": "moc/story",
+		"attrs": {
+			"eyebrow": "How we roast",
+			"heading": "Twelve kilos at a time, by sound and smell.",
+			"lead": "Every batch is small enough to watch. We roast on Tuesdays and Fridays, rest the beans for three days, and ship the same week, so what reaches your kitchen is still waking up.",
+			"text": "Our beans come from growers in Da Lat, Buon Ma Thuot, Son La and Khe Sanh whom we pay above the going rate, and whose region is printed on every bag.",
+			"buttonText": "Read our story",
+			"buttonUrl": "{{url:/our-story/}}",
+			"mediaId": "{{image:roasting-beans-scoop}}"
+		}
+	},
+	{
+		"name": "moc/testimonials",
+		"attrs": {
+			"eyebrow": "Kind words",
+			"heading": "What our customers say"
+		},
+		"innerBlocks": [
+			{ "name": "moc/testimonial", "attrs": { "quote": "The Da Lat Honey tastes like orange blossom in a V60.", "name": "Hannah L.", "place": "Portland" } },
+			{ "name": "moc/testimonial", "attrs": { "quote": "Fresh, roasted date on the bag, arrived in four days.", "name": "Marco R.", "place": "Berlin" } },
+			{ "name": "moc/testimonial", "attrs": { "quote": "Finally a phin blend that is dark without the bitterness.", "name": "Thu P.", "place": "Ho Chi Minh City" } }
+		]
+	},
+	{
+		"name": "moc/newsletter",
+		"attrs": {
+			"eyebrow": "The Moc letter",
+			"heading": "Fresh roast dates, brew notes, first pick of new lots.",
+			"text": "A short note when a new harvest lands. No noise.",
+			"mediaId": "{{image:beans-closeup}}",
+			"showForm": true,
+			"anchor": "newsletter"
+		}
+	}
+]
