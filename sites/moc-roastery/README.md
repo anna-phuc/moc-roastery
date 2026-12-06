@@ -5,7 +5,7 @@ hand-coded Storefront child theme (`moc-child`) and a small logic plugin (`moc-c
 Portfolio demo website – not a real business.
 
 - Local URL: http://localhost:8881
-- Static preview (Vercel): `[Vercel link – add after deploy]` · Demo video (full WordPress build): `[video link]`
+- Static preview (Vercel): https://moc-roastery.vercel.app/ · Demo video (full WordPress build): `[video link]`
 
 ## Screenshots
 

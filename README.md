@@ -4,7 +4,7 @@ Specialty coffee shop – WooCommerce, Storefront child theme, custom blocks and
 
 Portfolio demo website – not a real business. All people and companies on the site are fictional.
 
-- **Live static preview (Vercel):** _add the link after the first deploy_
+- **Live static preview (Vercel):** https://moc-roastery.vercel.app/
 - **Full case study, features and screenshots:** [sites/moc-roastery/README.md](sites/moc-roastery/README.md)
 
 ## What is in this repository
