@@ -8,8 +8,10 @@
  *     under 3 s). Nothing is written – no record, no transient, no counter – for a request that fails here (RV-202).
  *     The stamp is NOT printed in the HTML: pages come from WP Super Cache, where a printed value would be
  *     frozen (QC-LK-005). The field is printed empty and assets/js/form-stamp.js fills it from the uncached
- *     admin-ajax endpoint moc_core_ajax_stamp(). A form sent without a stamp (JavaScript off) is still
- *     accepted – honeypot and rate limit apply – and the inquiry is flagged `moc_no_js`.
+ *     admin-ajax endpoint moc_core_ajax_stamp(). A form sent with an empty stamp (JavaScript off) is still
+ *     accepted – honeypot, a no-link content check and rate limit apply – and the inquiry is flagged `moc_no_js`.
+ *     Bot-looking requests (honeypot, stamp field missing or forged, too fast, links/odd characters) get the
+ *     normal thank-you and only the block log notes them (includes/form-bot-guard.php, anti-bot audit 2026-12-07).
  *  2. Server-side validation. Errors are kept in memory only and the same page is rendered with the entered
  *     values and the messages (no transient holds form content).
  *  3. Rate limit (5 accepted submissions per 10 minutes per hashed visitor network and form; only a counter is
@@ -361,13 +363,12 @@ add_action( 'template_redirect', 'moc_core_form_dispatch', 1 );
 /**
  * Whole-form messages.
  *
- * @param string $code expired|quick|limit|save.
+ * @param string $code expired|limit|save.
  * @return string
  */
 function moc_core_form_message( $code ) {
 	$messages = array(
 		'expired' => __( 'Your session has expired. Please check your details and send the form again.', 'moc' ),
-		'quick'   => __( 'That was quick! Please wait a few seconds and send the form again.', 'moc' ),
 		'limit'   => __( 'Too many messages from your connection. Please wait ten minutes and try again.', 'moc' ),
 		'save'    => __( 'Sorry, your message could not be saved. Please try again later.', 'moc' ),
 	);
@@ -375,29 +376,46 @@ function moc_core_form_message( $code ) {
 }
 
 /**
- * Checks shared by every handler, in this order. Returns false when the request must stop:
+ * Checks shared by every handler, in this order. Returns false when the request must stop. Bot-looking requests
+ * are blocked silently (redirect as if sent) and noted in the block log (includes/form-bot-guard.php, anti-bot
+ * audit 2026-12-07); nothing else is stored:
  * - bad/expired nonce, or a time stamp older than 2 hours → error shown, nothing stored;
- * - honeypot filled or forged time stamp → redirect as if sent (bots get no signal), nothing stored;
- * - sent in under 3 seconds after the stamp was issued → error shown with the values, nothing stored;
- * - no stamp at all (JavaScript off) → accepted and flagged `moc_no_js` (QC-LK-005).
+ * - honeypot filled → silent block;
+ * - time-stamp field missing from the request (BOT-04) → silent block: every form prints the field, empty, so
+ *   only a hand-made request leaves it out (a browser without JavaScript still sends it, empty);
+ * - forged time stamp → silent block;
+ * - sent in under 3 seconds after the stamp was issued → silent block (BOT-05: no message revealing the threshold);
+ * - empty stamp (JavaScript off or the stamp request failed) → accepted like the An Khang Dental reference and
+ *   flagged `moc_no_js` (QC-LK-005): honeypot, the stricter content check (no link at all) and the rate limit apply.
  *
  * @param string $type   Form type.
  * @param array  $values Sanitized values (shown again on error).
  * @return bool True when the request may go on.
  */
 function moc_core_form_guard( $type, $values ) {
+	moc_core_form_no_js( false );
+
 	if ( ! wp_verify_nonce( moc_core_post( '_moc_nonce' ), 'moc_core_form_' . $type ) ) {
+		moc_core_form_log_block( $type, 'nonce' );
 		return moc_core_form_fail( $type, $values, array( '_form' => moc_core_form_message( 'expired' ) ) );
 	}
 
 	if ( moc_core_post_filled( 'moc_website' ) ) {
-		moc_core_form_redirect_sent( $type );
+		moc_core_form_block( $type, 'honeypot' );
 	}
 
-	moc_core_form_no_js( false );
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above; presence/type check only.
+	if ( ! isset( $_POST['moc_ts'] ) ) {
+		moc_core_form_block( $type, 'stamp-missing' );
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+	if ( ! is_string( $_POST['moc_ts'] ) ) {
+		moc_core_form_block( $type, 'stamp' );
+	}
+
 	$stamp = moc_core_post( 'moc_ts' );
 	if ( '' === $stamp ) {
-		// No stamp: JavaScript off or blocked. Accept (honeypot passed; the rate limit still applies) and flag.
+		// Empty stamp: JavaScript off or blocked. Accept (honeypot passed; content check and rate limit still apply) and flag.
 		moc_core_form_no_js( true );
 		return true;
 	}
@@ -406,15 +424,30 @@ function moc_core_form_guard( $type, $values ) {
 	$time  = preg_match( '/^\d{1,12}$/', $parts[0] ) ? (int) $parts[0] : 0;
 	$sig   = isset( $parts[1] ) ? $parts[1] : '';
 	if ( ! $time || ! hash_equals( moc_core_hmac( 'moc_ts|' . $type . '|' . $time ), $sig ) ) {
-		moc_core_form_redirect_sent( $type );
+		moc_core_form_block( $type, 'stamp' );
 	}
 	if ( time() - $time > moc_core_form_stamp_ttl() ) {
+		moc_core_form_log_block( $type, 'expired' );
 		return moc_core_form_fail( $type, $values, array( '_form' => moc_core_form_message( 'expired' ) ) );
 	}
 	if ( time() - $time < 3 ) {
-		return moc_core_form_fail( $type, $values, array( '_form' => moc_core_form_message( 'quick' ) ) );
+		moc_core_form_block( $type, 'too-fast' );
 	}
 
+	return true;
+}
+
+/**
+ * Whether the visitor reached the accepted-submission limit of a form; logs "rate" when yes.
+ *
+ * @param string $type Form type.
+ * @return bool
+ */
+function moc_core_form_over_limit( $type ) {
+	if ( ! moc_core_rate_limited( $type ) ) {
+		return false;
+	}
+	moc_core_form_log_block( $type, 'rate' );
 	return true;
 }
 
@@ -579,6 +612,7 @@ function moc_core_form_hidden_fields( $type ) {
 	if ( function_exists( 'wpp_is_static_export' ) && wpp_is_static_export() ) {
 		// Static copy (no admin-ajax there): no endpoint URL and no script, so no 404 in the console.
 		echo '<input type="hidden" name="moc_ts" value="">';
+		moc_core_static_demo_mark( $type ); // Demo templates for this form go into the footer (includes/static-demo.php).
 	} else {
 		printf( '<input type="hidden" name="moc_ts" value="" data-moc-stamp="%s">', esc_url( $stamp_url ) );
 		wp_enqueue_script( 'moc-core-form-stamp' );
@@ -751,13 +785,24 @@ function moc_core_form_field( $args ) {
 	}
 
 	if ( $args['error'] ) {
-		printf(
-			'<p class="error-msg" id="%1$s"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>%2$s</p>',
-			esc_attr( $id . '-err' ),
-			esc_html( $args['error'] )
-		);
+		echo moc_core_form_error_html( $id . '-err', $args['error'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in moc_core_form_error_html().
 	}
 	echo '</div>';
+}
+
+/**
+ * Error line under a field (also the template of the static demo, includes/static-demo.php).
+ *
+ * @param string $id      Element id (field id + "-err").
+ * @param string $message Error message (plain text).
+ * @return string HTML.
+ */
+function moc_core_form_error_html( $id, $message ) {
+	return sprintf(
+		'<p class="error-msg" id="%1$s"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>%2$s</p>',
+		esc_attr( $id ),
+		esc_html( $message )
+	);
 }
 
 /**

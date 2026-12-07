@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T04:53:14+00:00\n"
+"POT-Creation-Date: 2026-12-07T08:07:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: moc\n"
@@ -60,6 +60,7 @@ msgid "Water"
 msgstr ""
 
 #: includes/brew-guide-tab.php:65
+#: includes/form-bot-guard.php:300
 msgid "Time"
 msgstr ""
 
@@ -71,6 +72,84 @@ msgstr ""
 msgid "Grind:"
 msgstr ""
 
+#: includes/form-bot-guard.php:51
+msgid "Hidden field filled (honeypot)"
+msgstr ""
+
+#: includes/form-bot-guard.php:52
+msgid "Time-stamp field missing from the request"
+msgstr ""
+
+#: includes/form-bot-guard.php:53
+msgid "Forged time stamp"
+msgstr ""
+
+#: includes/form-bot-guard.php:54
+msgid "Sent too fast after the page loaded"
+msgstr ""
+
+#: includes/form-bot-guard.php:55
+msgid "Too many links, or a link in the name"
+msgstr ""
+
+#: includes/form-bot-guard.php:56
+msgid "Unusual characters"
+msgstr ""
+
+#: includes/form-bot-guard.php:57
+msgid "Line break in the name or email (shown: field error)"
+msgstr ""
+
+#: includes/form-bot-guard.php:58
+msgid "Invalid security token (shown: session expired)"
+msgstr ""
+
+#: includes/form-bot-guard.php:59
+msgid "Time stamp older than 2 hours (shown: session expired)"
+msgstr ""
+
+#: includes/form-bot-guard.php:60
+msgid "Too many submissions from one connection (shown: try again later)"
+msgstr ""
+
+#: includes/form-bot-guard.php:254
+#: includes/form-bot-guard.php:255
+#: includes/form-bot-guard.php:282
+msgid "Blocked submissions"
+msgstr ""
+
+#: includes/form-bot-guard.php:270
+msgid "Sorry, you are not allowed to view this page."
+msgstr ""
+
+#: includes/form-bot-guard.php:277
+#: includes/inquiry.php:23
+msgid "Contact"
+msgstr ""
+
+#: includes/form-bot-guard.php:278
+#: includes/inquiry.php:24
+msgid "Newsletter"
+msgstr ""
+
+#. translators: %d: number of entries kept.
+#: includes/form-bot-guard.php:288
+#, php-format
+msgid "Form submissions that looked automated or broke a limit. Visitors saw the normal thank-you message (or the message named in the reason), and nothing was saved as an inquiry or emailed. Only the latest %d are kept; no IP address and nothing the visitor typed is stored."
+msgstr ""
+
+#: includes/form-bot-guard.php:295
+msgid "Nothing blocked yet."
+msgstr ""
+
+#: includes/form-bot-guard.php:301
+msgid "Form"
+msgstr ""
+
+#: includes/form-bot-guard.php:302
+msgid "Reason"
+msgstr ""
+
 #: includes/form-contact.php:48
 msgid "Send us a message"
 msgstr ""
@@ -80,7 +159,7 @@ msgid "Fields marked * are required."
 msgstr ""
 
 #: includes/form-contact.php:59
-#: includes/form-contact.php:244
+#: includes/form-contact.php:250
 #: includes/inquiry.php:130
 #: includes/inquiry.php:217
 #: blocks/testimonial/index.js:40
@@ -88,8 +167,8 @@ msgid "Name"
 msgstr ""
 
 #: includes/form-contact.php:74
-#: includes/form-contact.php:245
-#: includes/form-newsletter.php:133
+#: includes/form-contact.php:251
+#: includes/form-newsletter.php:136
 #: includes/inquiry.php:131
 #: includes/inquiry.php:218
 #: includes/setting-tokens.php:62
@@ -98,13 +177,13 @@ msgid "Email"
 msgstr ""
 
 #: includes/form-contact.php:92
-#: includes/form-contact.php:246
+#: includes/form-contact.php:252
 #: includes/inquiry.php:132
 msgid "Topic"
 msgstr ""
 
 #: includes/form-contact.php:102
-#: includes/form-contact.php:247
+#: includes/form-contact.php:253
 #: includes/inquiry.php:133
 #: includes/site-settings.php:316
 msgid "Message"
@@ -126,124 +205,133 @@ msgstr ""
 msgid "Send message"
 msgstr ""
 
-#: includes/form-contact.php:157
+#: includes/form-contact.php:158
+#: includes/static-demo.php:78
 msgid "Please enter your name."
 msgstr ""
 
-#: includes/form-contact.php:159
+#: includes/form-contact.php:160
+msgid "Please enter your name on one line."
+msgstr ""
+
+#: includes/form-contact.php:162
+#: includes/static-demo.php:79
 msgid "Your name should be between 2 and 80 characters."
 msgstr ""
 
-#: includes/form-contact.php:163
-#: includes/form-newsletter.php:94
+#: includes/form-contact.php:167
+#: includes/form-newsletter.php:96
+#: includes/static-demo.php:67
 msgid "Please enter your email address."
 msgstr ""
 
-#: includes/form-contact.php:165
-#: includes/form-newsletter.php:98
+#: includes/form-contact.php:169
+#: includes/form-newsletter.php:101
+#: includes/static-demo.php:68
+#: includes/static-demo.php:69
 msgid "Please enter a valid email address, like name@example.com."
 msgstr ""
 
-#: includes/form-contact.php:170
+#: includes/form-contact.php:174
+#: includes/static-demo.php:83
 msgid "Please write a message."
 msgstr ""
 
-#: includes/form-contact.php:172
+#: includes/form-contact.php:176
+#: includes/static-demo.php:84
 msgid "Your message is a little short – please use at least 20 characters."
 msgstr ""
 
-#: includes/form-contact.php:174
+#: includes/form-contact.php:178
+#: includes/static-demo.php:85
 msgid "Your message is too long – please keep it under 2,000 characters."
 msgstr ""
 
-#: includes/form-contact.php:178
+#: includes/form-contact.php:182
+#: includes/static-demo.php:88
 msgid "Please agree to the Privacy Policy so we can store your message."
 msgstr ""
 
 #. translators: %s: sender name.
-#: includes/form-contact.php:224
+#: includes/form-contact.php:230
 #, php-format
 msgid "Contact message from %s"
 msgstr ""
 
 #. translators: %s: sender name.
-#: includes/form-contact.php:242
+#: includes/form-contact.php:248
 #, php-format
 msgid "New contact message from %s"
 msgstr ""
 
-#: includes/form-contact.php:248
-#: includes/form-newsletter.php:134
+#: includes/form-contact.php:254
+#: includes/form-newsletter.php:137
 msgid "Admin"
 msgstr ""
 
-#: includes/form-controls.php:96
+#: includes/form-controls.php:98
 msgctxt "date field placeholder, same order as the typed date"
 msgid "MM/DD/YYYY"
 msgstr ""
 
-#: includes/form-controls.php:97
+#: includes/form-controls.php:99
 msgid "Type the date as MM/DD/YYYY, or use the calendar button."
 msgstr ""
 
-#: includes/form-controls.php:98
-#: includes/form-controls.php:101
+#: includes/form-controls.php:100
+#: includes/form-controls.php:103
 msgid "Choose date"
 msgstr ""
 
 #. translators: %s: selected date such as "Monday, December 14, 2026".
-#: includes/form-controls.php:100
+#: includes/form-controls.php:102
 #, php-format
 msgid "Change date, %s"
 msgstr ""
 
-#: includes/form-controls.php:102
+#: includes/form-controls.php:104
 msgid "Previous month"
 msgstr ""
 
-#: includes/form-controls.php:103
+#: includes/form-controls.php:105
 msgid "Next month"
 msgstr ""
 
-#: includes/form-controls.php:104
+#: includes/form-controls.php:106
 msgid "Today"
 msgstr ""
 
-#: includes/form-controls.php:105
+#: includes/form-controls.php:107
 msgid "Clear"
 msgstr ""
 
-#: includes/form-helpers.php:369
+#: includes/form-helpers.php:371
 msgid "Your session has expired. Please check your details and send the form again."
 msgstr ""
 
-#: includes/form-helpers.php:370
-msgid "That was quick! Please wait a few seconds and send the form again."
-msgstr ""
-
-#: includes/form-helpers.php:371
+#: includes/form-helpers.php:372
 msgid "Too many messages from your connection. Please wait ten minutes and try again."
 msgstr ""
 
-#: includes/form-helpers.php:372
+#: includes/form-helpers.php:373
 msgid "Sorry, your message could not be saved. Please try again later."
 msgstr ""
 
 #. translators: %s: site URL.
-#: includes/form-helpers.php:531
+#: includes/form-helpers.php:564
 #, php-format
 msgid "Sent by the form on %s"
 msgstr ""
 
-#: includes/form-helpers.php:591
+#: includes/form-helpers.php:625
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/form-helpers.php:614
+#: includes/form-helpers.php:648
 msgid "Please check the fields marked below and try again."
 msgstr ""
 
-#: includes/form-helpers.php:772
+#: includes/form-helpers.php:817
 msgid "Privacy Policy"
 msgstr ""
 
@@ -259,21 +347,21 @@ msgstr ""
 msgid "Subscribe"
 msgstr ""
 
-#: includes/form-newsletter.php:38
+#: includes/form-newsletter.php:40
 msgid "We’ll only use your email to send the newsletter."
 msgstr ""
 
 #. translators: %s: email address.
-#: includes/form-newsletter.php:117
+#: includes/form-newsletter.php:120
 #, php-format
 msgid "Subscriber %s"
 msgstr ""
 
-#: includes/form-newsletter.php:124
+#: includes/form-newsletter.php:127
 msgid "Sorry, we could not save your sign-up. Please try again later."
 msgstr ""
 
-#: includes/form-newsletter.php:131
+#: includes/form-newsletter.php:134
 msgid "New subscriber"
 msgstr ""
 
@@ -293,14 +381,6 @@ msgstr ""
 
 #: includes/hardening.php:95
 msgid "Check your email."
-msgstr ""
-
-#: includes/inquiry.php:23
-msgid "Contact"
-msgstr ""
-
-#: includes/inquiry.php:24
-msgid "Newsletter"
 msgstr ""
 
 #: includes/inquiry.php:62
@@ -756,6 +836,48 @@ msgstr ""
 
 #: includes/site-settings.php:522
 msgid "The contact form needs 1 to 12 topics, one per line; the previous list was kept."
+msgstr ""
+
+#: includes/static-demo.php:145
+msgid "This static preview of Mộc Roastery shows the shop only."
+msgstr ""
+
+#: includes/static-demo.php:151
+msgid "(Demo – this preview does not send or store data.)"
+msgstr ""
+
+#. translators: %s: sentence "This static preview of Mộc Roastery shows the shop only."
+#: includes/static-demo.php:153
+#, php-format
+msgid "%s The cart and checkout work in the full WordPress version."
+msgstr ""
+
+#. translators: %s: sentence "This static preview of Mộc Roastery shows the shop only."
+#: includes/static-demo.php:155
+#, php-format
+msgid "%s Customer accounts work in the full WordPress version."
+msgstr ""
+
+#. translators: %s: sentence "This static preview of Mộc Roastery shows the shop only."
+#: includes/static-demo.php:157
+#, php-format
+msgid "%s Filtering and sorting work in the full WordPress version; browse the categories from the menu instead."
+msgstr ""
+
+#. translators: %s: sentence "This static preview of Mộc Roastery shows the shop only."
+#: includes/static-demo.php:159
+#, php-format
+msgid "%s Search works in the full WordPress version; browse the categories from the menu instead."
+msgstr ""
+
+#. translators: %s: sentence "This static preview of Mộc Roastery shows the shop only."
+#: includes/static-demo.php:161
+#, php-format
+msgid "%s This feature works in the full WordPress version."
+msgstr ""
+
+#: includes/static-demo.php:162
+msgid "Close message"
 msgstr ""
 
 #: assets/js/setting-token.js:27

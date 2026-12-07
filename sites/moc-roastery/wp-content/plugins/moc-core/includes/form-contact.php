@@ -145,23 +145,27 @@ function moc_core_contact_status( $state ) {
 /**
  * Validate a contact submission.
  *
- * @param array  $values    Sanitized values.
- * @param string $raw_email Email as typed (to tell "invalid" from "changed by sanitizing").
+ * @param array    $values      Sanitized values.
+ * @param string   $raw_email   Email as typed (to tell "invalid" from "changed by sanitizing").
+ * @param string[] $line_breaks Raw fields that hold a line break (moc_core_form_header_fields()).
  * @return array<string,string> Field => message.
  */
-function moc_core_contact_validate( $values, $raw_email ) {
+function moc_core_contact_validate( $values, $raw_email, $line_breaks = array() ) {
 	$errors = array();
 
 	$len = moc_core_strlen( $values['name'] );
 	if ( 0 === $len ) {
 		$errors['name'] = __( 'Please enter your name.', 'moc' );
+	} elseif ( in_array( 'moc_name', (array) $line_breaks, true ) ) {
+		$errors['name'] = __( 'Please enter your name on one line.', 'moc' );
 	} elseif ( $len < 2 || $len > 80 ) {
 		$errors['name'] = __( 'Your name should be between 2 and 80 characters.', 'moc' );
 	}
 
+	// The email must be valid exactly as typed: one that sanitizing would change (line break, %0A…) is rejected (BOT-03).
 	if ( '' === $raw_email ) {
 		$errors['email'] = __( 'Please enter your email address.', 'moc' );
-	} elseif ( ! is_email( $values['email'] ) || strtolower( $values['email'] ) !== strtolower( $raw_email ) || moc_core_strlen( $raw_email ) > 100 ) {
+	} elseif ( ! is_email( $values['email'] ) || strtolower( $values['email'] ) !== strtolower( $raw_email ) || moc_core_strlen( $raw_email ) > 100 || ! moc_core_form_email_ok( moc_core_post_raw( 'moc_email' ) ) ) {
 		$errors['email'] = __( 'Please enter a valid email address, like name@example.com.', 'moc' );
 	}
 
@@ -207,13 +211,15 @@ function moc_core_contact_handle() {
 		return;
 	}
 
-	$errors = moc_core_contact_validate( $values, $raw_email );
+	moc_core_form_check_content( 'contact', array( 'moc_name' ), array( 'moc_message' ) );
+
+	$errors = moc_core_contact_validate( $values, $raw_email, moc_core_form_header_fields( 'contact', array( 'moc_name', 'moc_email' ) ) );
 	if ( $errors ) {
 		moc_core_form_fail( 'contact', $shown, $errors );
 		return;
 	}
 
-	if ( moc_core_rate_limited( 'contact' ) ) {
+	if ( moc_core_form_over_limit( 'contact' ) ) {
 		moc_core_form_fail( 'contact', $shown, array( '_form' => moc_core_form_message( 'limit' ) ) );
 		return;
 	}

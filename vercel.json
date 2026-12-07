@@ -1,37 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "static/moc-roastery",
-  "redirects": [
-    {
-      "source": "/cart",
-      "destination": "/about-this-project/",
-      "permanent": false
-    },
-    {
-      "source": "/cart/",
-      "destination": "/about-this-project/",
-      "permanent": false
-    },
-    {
-      "source": "/my-account",
-      "destination": "/about-this-project/",
-      "permanent": false
-    },
-    {
-      "source": "/my-account/",
-      "destination": "/about-this-project/",
-      "permanent": false
-    },
-    {
-      "source": "/checkout",
-      "destination": "/about-this-project/",
-      "permanent": false
-    },
-    {
-      "source": "/checkout/",
-      "destination": "/about-this-project/",
-      "permanent": false
-    }
-  ]
+  "outputDirectory": "static/moc-roastery"
 }

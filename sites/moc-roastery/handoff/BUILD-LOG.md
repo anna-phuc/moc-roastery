@@ -658,4 +658,94 @@ vẫn gửi được); popup hệ thống của Chrome macOS không chỉnh đư
 - Bản tĩnh cần xuất lại (orchestrator).
 - Lỡ vi phạm quy tắc: 1 lệnh Bash có heredoc rỗng (`python3 - <<'X'` không nội dung, kèm grep) – không chạy gì, không tạo/xóa file; đã dừng dùng.
 
+## Static demo forms (2026-12-07)
+
+Yêu cầu orchestrator: trên bản tĩnh (Vercel) form lead chạy như demo (kiểm dữ liệu, lỗi + thành công giống bản thật, KHÔNG gửi
+request, không localStorage); tính năng Woo/động → thông báo lịch sự kiểu `woocommerce-message`, không bao giờ Forbidden. Bản
+WordPress local không đổi. Cách làm chung + checklist: `docs/static-demo-forms.md`.
+
+### Kiểm kê form
+
+| Trang | Form / thao tác | Loại | Bản tĩnh |
+| --- | --- | --- | --- |
+| /contact/ | `#moc-contact-form` | (a) lead | demo + dòng Demo |
+| Home + band bản tin | `#moc-newsletter` | (a) lead | demo, lỗi dưới `.inline-form` |
+| header (mọi trang) | `.moc-search` (`?s=`) | (b) | toast "…Search works in the full WordPress version…" |
+| /shop/, danh mục | nút `.ajax_add_to_cart` | (b) | chặn ở capture, toast "cart and checkout work in the full WordPress version" |
+| /product/<slug>/ | `form.cart` (đơn + biến thể; kiểm biến thể của Woo vẫn chạy trước) | (b) | toast như trên |
+| header | link giỏ, /cart/, /checkout/, /my-account/ | (b) | toast thay vì 404 |
+| /shop/ | `#moc-filter-form` (lọc tự động + nút Apply mobile, sắp xếp) | (b) | hoàn tác lựa chọn + toast "Filtering and sorting…" |
+
+### File tạo / sửa
+
+- Mới `wp-content/plugins/moc-core/includes/static-demo.php` (chỉ hook khi `wpp_is_static_export()`): template thành công / tóm tắt /
+  dòng lỗi từ markup thật của site, quy tắc + thông báo giống handler, cấu hình site (chuỗi, mẫu `.woocommerce-message`, chặn
+  `.moc-search` → search, `#moc-filter-form` → filter + live, link cart/checkout/my-account).
+- `includes/form-helpers.php`: thêm `moc_core_form_error_html()`; nhánh tĩnh của hidden fields gọi `moc_core_static_demo_mark()`.
+- `includes/form-newsletter.php`: dòng lỗi qua helper. `moc-core.php`: require. `languages/moc.pot` tạo lại
+  (`--skip-block-json --exclude=patterns-archived,vendor,languages`).
+- Dùng chung: `shared/static-demo/*`, `shared/mu-plugins/static-export-helper.php`, `scripts/static-export.sh` (dải thông báo cho site
+  Woo: "Static preview – forms here are a demo: nothing is sent or stored. Cart, checkout and search run only in the full WordPress build…").
+
+### Tự kiểm
+
+- Xuất vào thư mục tạm (`STATIC_OUT=<tạm>/static/moc-roastery`, KHÔNG ghi `static/moc-roastery`), 51 trang, 0 link lỗi; phục vụ
+  `"$WPP_PHP" -S 127.0.0.1:8911` rồi tắt.
+- Playwright 1280 + 375: Contact + Newsletter – lỗi đúng chữ handler + `aria-invalid` + focus; hợp lệ → `form-status--ok` y bản thật +
+  dòng Demo, reset; 0 POST, 0 HTTP ≥ 400, console 0, axe 0 vi phạm mới. (b): search, add-to-cart ajax / đơn / biến thể, link giỏ,
+  bộ lọc (ô tick bị hoàn tác) → toast đúng chữ, không điều hướng, không Forbidden. Footer "Portfolio demo website" giữ nguyên.
+- Bản local vẫn gửi thật: 1 lần Contact → inquiry #216 + email `runtime/mail/moc-roastery/20261207-131533-22226.eml`, hộp thành công
+  khớp template demo. Chờ người dùng duyệt xóa (ghi STATUS.md).
+- PHPCS exit 0 cho 4 file PHP; `php -l` OK; `check-php-log.sh moc-roastery` C-07 PASS.
+
+### Còn lại / ghi chú
+
+- Bản tĩnh `static/moc-roastery/` cần xuất lại (orchestrator/Reviewer).
+
+## Anti-bot hardening (2026-12-07)
+
+Đầu vào: `qa/reports/anti-bot-audit-2026-12-07.md` (BOT-01…06, đều Minor), mẫu AKD `akd-core/includes/forms.php`. Áp cho form
+Contact và Newsletter (form của Woo – checkout, tài khoản – không đổi).
+
+### File
+
+- Mới `wp-content/plugins/moc-core/includes/form-bot-guard.php` (cùng cấu trúc bản XDJ, prefix `moc_core_`): POST thô, lý do chặn,
+  nhật ký chặn `moc_core_form_log_block`, trả lời im lặng `moc_core_form_block` (→ `moc_core_form_redirect_sent()`), kiểm link / ký tự lạ,
+  kiểm xuống dòng trường header, `moc_core_form_email_ok`, trang admin "Blocked submissions".
+- `moc-core.php`: require file mới sau `form-helpers.php`.
+- `includes/form-helpers.php`: viết lại guard (tem `moc_ts` ký theo loại form; thiếu / giả / quá nhanh → im lặng + log; rỗng = tắt JS;
+  quá 2 giờ → log + "hết phiên"); thêm `moc_core_form_over_limit()` (rate limit + log `rate`); bỏ thông báo "That was quick".
+- `includes/form-contact.php`: `moc_core_contact_validate()` thêm lỗi tên một dòng + email nguyên văn; handler gọi kiểm nội dung (tên +
+  message) và kiểm xuống dòng tên/email.
+- `includes/form-newsletter.php`: kiểm xuống dòng + email nguyên văn, rate limit qua helper mới.
+- `languages/moc.pot` sinh lại (`--skip-block-json --exclude=patterns-archived,vendor,languages`): +17 msgid, −1 ("That was quick").
+- Mới `qa/anti-bot/test-form-guards.php`.
+
+### Theo bug
+
+- BOT-03: email có CR/LF, `%0D%0A`, ký tự điều khiển hoặc bị `sanitize_email()` đổi → lỗi ô email như email sai; tên có xuống dòng →
+  "Please enter your name on one line."; log `header`. Kiểm trên POST thô (`sanitize_text_field()` xóa `%0D%0A` trước khi kiểm).
+- BOT-01: tên có URL/link, nội dung > 2 link (filter `moc_core_form_max_links`), ký tự điều khiển / private-use, ≥ 3 ký tự vô hình,
+  chuỗi dấu kết hợp, chữ cái < 20 % → cảm ơn giả, không bản ghi, không email. 1–2 link vẫn nhận.
+- BOT-04: thiếu hẳn `moc_ts` = bot → im lặng (`stamp-missing`); ô rỗng = JS tắt → nhận như AKD (0 link, cờ `no_js`, honeypot + rate
+  limit vẫn chạy).
+- BOT-02: Inquiries → "Blocked submissions" (`manage_options`): thời gian, form, lý do; option `moc_core_form_blocked` không autoload,
+  tối đa 100 dòng; không IP / nội dung / email.
+- BOT-05: quá nhanh → cảm ơn giả như AKD; bỏ "That was quick".
+- BOT-06: chỉ MXT.
+
+### Tự kiểm
+
+- `bash scripts/wp.sh moc-roastery eval-file sites/moc-roastery/qa/anti-bot/test-form-guards.php` → "All 147 checks passed" (0 bản ghi,
+  0 email; IP TEST-NET 198.51.100.x).
+- PHPCS exit 0; `php -l` OK; `check-php-log.sh moc-roastery` C-07 PASS.
+- Playwright 1280: Newsletter với email đã có → "sent", không bản ghi mới; Contact thiếu đồng ý → lỗi. 375: 1 lần Contact hợp lệ thật
+  → moc_inquiry #217 + `runtime/mail/moc-roastery/20261207-150000-52650.eml`. Console 0 lỗi.
+- Bản tĩnh vào thư mục tạm (`STATIC_OUT=<tạm>/static/moc-roastery`), 51 trang, 0 link lỗi; Contact + Newsletter 1280/375: lỗi ô và hộp
+  thành công + dòng Demo đúng, console 0. Không sửa `static-demo.php` hay `shared/`.
+
+### Còn lại / ghi chú
+
+- Chờ người dùng duyệt xóa: #217 + email trên; dòng test trong nhật ký chặn. Ghi STATUS.md.
+
 GATE: PASS

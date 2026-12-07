@@ -32,9 +32,11 @@ function moc_core_newsletter_shortcode() {
 			<input id="moc-nl-email" type="email" name="moc_email" value="<?php echo esc_attr( $value ); ?>" autocomplete="email" maxlength="100" placeholder="<?php esc_attr_e( 'you@example.com', 'moc' ); ?>" required aria-required="true" aria-describedby="<?php echo esc_attr( implode( ' ', $described ) ); ?>"<?php echo $error ? ' aria-invalid="true"' : ''; ?>>
 			<button class="btn btn--primary" type="submit"><?php esc_html_e( 'Subscribe', 'moc' ); ?></button>
 		</div>
-		<?php if ( $error ) : ?>
-			<p class="error-msg" id="moc-nl-email-err"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg><?php echo esc_html( $error ); ?></p>
-		<?php endif; ?>
+		<?php
+		if ( $error ) {
+			echo moc_core_form_error_html( 'moc-nl-email-err', $error ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in moc_core_form_error_html().
+		}
+		?>
 		<p class="note" id="moc-nl-note"><?php esc_html_e( 'We’ll only use your email to send the newsletter.', 'moc' ); ?></p>
 		<?php moc_core_form_status( 'newsletter', $state, moc_core_setting_text( 'newsletter_done' ) ); ?>
 	</form>
@@ -94,13 +96,14 @@ function moc_core_newsletter_handle() {
 		moc_core_form_fail( 'newsletter', $values, array( 'email' => __( 'Please enter your email address.', 'moc' ) ) );
 		return;
 	}
-	if ( ! is_email( $email ) || strtolower( $raw ) !== $email || moc_core_strlen( $raw ) > 100 ) {
+	moc_core_form_header_fields( 'newsletter', array( 'moc_email' ) ); // Logs a line break; the check below rejects it (BOT-03).
+	if ( ! is_email( $email ) || strtolower( $raw ) !== $email || moc_core_strlen( $raw ) > 100 || ! moc_core_form_email_ok( moc_core_post_raw( 'moc_email' ) ) ) {
 		moc_core_form_fail( 'newsletter', $values, array( 'email' => __( 'Please enter a valid email address, like name@example.com.', 'moc' ) ) );
 		return;
 	}
 
 	// Rate limit before the duplicate check, so a blocked visitor cannot probe who is on the list (RV-209).
-	if ( moc_core_rate_limited( 'newsletter' ) ) {
+	if ( moc_core_form_over_limit( 'newsletter' ) ) {
 		moc_core_form_fail( 'newsletter', $values, array( '_form' => moc_core_form_message( 'limit' ) ) );
 		return;
 	}
