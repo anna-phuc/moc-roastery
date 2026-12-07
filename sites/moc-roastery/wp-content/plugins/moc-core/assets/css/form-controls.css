@@ -1,0 +1,242 @@
+/* Mộc Roastery – themed select + date picker (assets/js/form-controls.js, ported from the An Khang Dental
+   template, docs/form-controls-ux.md). Desktop / fine pointer only; touch devices keep the native pickers
+   (light: `color-scheme: only light` + `accent-color` in moc-child main.css, section 7).
+   The selectWoo boxes of WooCommerce and the theme (shop sort, product options, country/state) are restyled
+   with the same tokens in moc-child main.css ("selectWoo … same look as moc-fc"), so both lists look alike.
+   Moc styles its fields by element (`select`, `input[type=text]`…), not by class, so the visible combobox
+   (a div) gets the field look here. Several selectors repeat a class or add an attribute on purpose:
+   Storefront's `button`/`table td` rules and the theme's `:focus-visible` rules would otherwise win. */
+
+/* ---------- tokens (moc-child main.css :root; popups live in <body>) ---------- */
+.moc-fc-select,
+.moc-fc-date,
+.moc-fc-pop {
+	--moc-fc-accent: var(--moss, #3F5A2E);                 /* selected day (surface text on it: 7.6:1) */
+	--moc-fc-accent-strong: var(--moss-dark, #2F4622);     /* check mark, selected option text, icons (10.2:1 on surface, 8.2:1 on alt) */
+	--moc-fc-on-accent: var(--surface, #FFFDF8);
+	--moc-fc-hover: var(--alt, #EDE3D0);                   /* hover / active option, hovered day (text 12.8:1) */
+	--moc-fc-bg: var(--surface, #FFFDF8);
+	--moc-fc-text: var(--text, #2B1D14);
+	--moc-fc-muted: var(--muted, #65523F);                 /* 7.3:1 on surface, 5.8:1 on alt */
+	--moc-fc-border: var(--border, #DCCFB8);
+	--moc-fc-border-strong: var(--border-strong, #8C7A62);
+	--moc-fc-focus: var(--focus, #1F5FBF);
+	--moc-fc-error: var(--error, #A32A2A);
+	--moc-fc-radius: var(--r-btn, 10px);
+	--moc-fc-radius-pop: var(--r-md, 12px);
+	--moc-fc-radius-option: var(--r-sm, 6px);
+	--moc-fc-shadow: var(--shadow-card, 0 10px 28px rgba(43, 29, 20, .14));
+	--moc-fc-font: var(--font-body, system-ui, sans-serif);
+	--moc-fc-ease: ease-out;
+	--moc-fc-z: 9990;
+	color-scheme: only light;
+}
+
+/* ---------- A. select: wrapper, visible combobox, hidden native select ---------- */
+.moc-fc-select { position: relative; }
+.moc-fc-select > select.moc-fc-native {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+/* Closed box = the theme's select (main.css section 7: 52 px, surface, 1.5 px border-strong, radius 10). */
+.moc-fc-select > .moc-fc-select__button.moc-fc-select__button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 52px;
+	margin: 0;
+	padding: 12px 44px 12px 16px;
+	font: 400 16px/1.4 var(--moc-fc-font);
+	background: var(--moc-fc-bg);
+	color: var(--moc-fc-text);
+	border: 1.5px solid var(--moc-fc-border-strong);
+	border-radius: var(--moc-fc-radius);
+	box-shadow: none;
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	transition: border-color .15s var(--moc-fc-ease);
+}
+.moc-fc-select > .moc-fc-select__button:hover { border-color: var(--brown, #4A2E1C); }
+.moc-fc-select__value { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.moc-fc-select__button.is-placeholder .moc-fc-select__value { color: var(--moc-fc-muted); }
+/* Chevron in the text colour (same 22 px, 1.75 stroke as the theme's select and the selectWoo arrow);
+   turns over while the list is open. */
+.moc-fc-select__button::after {
+	content: "";
+	position: absolute;
+	right: 11px;
+	top: 50%;
+	width: 22px;
+	height: 22px;
+	margin-top: -11px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+	transition: transform .2s var(--moc-fc-ease);
+}
+.moc-fc-select.is-open .moc-fc-select__button::after { transform: rotate(180deg); }
+/* Focus = the other fields' (main.css: 3 px focus outline, offset 1, focus-coloured border), mouse focus too. */
+.moc-fc-select > .moc-fc-select__button.moc-fc-select__button[role="combobox"][tabindex]:focus,
+.moc-fc-select.is-open > .moc-fc-select__button.moc-fc-select__button {
+	outline: 3px solid var(--moc-fc-focus);
+	outline-offset: 1px;
+	border-color: var(--moc-fc-focus);
+	box-shadow: none;
+}
+/* Error state = `.field--error select` (main.css): 2 px error border. */
+.moc-fc-select > .moc-fc-select__button.moc-fc-select__button[aria-invalid="true"] { border: 2px solid var(--moc-fc-error); }
+.moc-fc-select > .moc-fc-select__button[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
+
+/* ---------- shared popup ---------- */
+.moc-fc-pop {
+	position: absolute;
+	z-index: var(--moc-fc-z);
+	box-sizing: border-box;
+	margin: 0;
+	background: var(--moc-fc-bg);
+	color: var(--moc-fc-text);
+	border: 1px solid var(--moc-fc-border);
+	border-radius: var(--moc-fc-radius);
+	box-shadow: var(--moc-fc-shadow);
+	font-family: var(--moc-fc-font);
+	font-size: 16px;
+	line-height: 1.4;
+	text-align: left;
+}
+.moc-fc-pop[hidden] { display: none; }
+/* Entry animation (re-runs every time the popup is shown, because it comes back from display:none). */
+.moc-fc-pop:not([hidden]) { animation: moc-fc-in .14s var(--moc-fc-ease); }
+.moc-fc-pop.is-above:not([hidden]) { animation-name: moc-fc-in-up; }
+@keyframes moc-fc-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes moc-fc-in-up { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- listbox ---------- */
+.moc-fc-listbox {
+	max-height: 320px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 4px;
+	outline: 0;
+}
+.moc-fc-option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 8px 12px;
+	border-radius: var(--moc-fc-radius-option);
+	cursor: pointer;
+	color: var(--moc-fc-text);
+	line-height: 1.35;
+}
+.moc-fc-option__check { flex: none; width: 18px; height: 18px; }
+.moc-fc-option[aria-selected="true"] { font-weight: 600; color: var(--moc-fc-accent-strong); }
+.moc-fc-option[aria-selected="true"] .moc-fc-option__check {
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+.moc-fc-option.is-placeholder { color: var(--moc-fc-muted); }
+/* Active option (mouse over it, or moved to with the keyboard): tinted; with the keyboard also ringed. */
+.moc-fc-option.is-active { background: var(--moc-fc-hover); }
+.moc-fc-listbox[data-input="keyboard"] .moc-fc-option.is-active { box-shadow: inset 0 0 0 2px var(--moc-fc-focus); }
+.moc-fc-option[aria-disabled="true"] { color: var(--moc-fc-muted); opacity: .55; text-decoration: line-through; cursor: not-allowed; background: none; }
+.moc-fc-group + .moc-fc-group,
+.moc-fc-option + .moc-fc-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--moc-fc-border); }
+.moc-fc-group__label { padding: 6px 12px; font-size: 16px; font-weight: 600; color: var(--moc-fc-muted); }
+
+/* ---------- B. date field (no date field on Moc today; kept so a future one works) ---------- */
+.moc-fc-date { position: relative; }
+.moc-fc-date > .moc-fc-date__input.moc-fc-date__input { padding-right: 56px; }
+.moc-fc-date > .moc-fc-date__input::placeholder { color: var(--moc-fc-muted); opacity: 1; }
+.moc-fc-date > button.moc-fc-date__toggle {
+	position: absolute;
+	top: 50%;
+	right: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	min-height: 0;
+	margin: -22px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--moc-fc-radius-option);
+	background: transparent;
+	color: var(--moc-fc-accent-strong);
+	transition: background-color .15s var(--moc-fc-ease);
+}
+.moc-fc-date > button.moc-fc-date__toggle:is(:hover, :focus) { background: var(--moc-fc-hover); color: var(--moc-fc-accent-strong); }
+.moc-fc-date > button.moc-fc-date__toggle:focus-visible { outline: 3px solid var(--moc-fc-focus); outline-offset: 0; box-shadow: none; }
+.moc-fc-date > button.moc-fc-date__toggle:disabled { opacity: .5; cursor: not-allowed; }
+.moc-fc-date svg,
+.moc-fc-dialog svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.moc-fc-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* ---------- date dialog ---------- */
+.moc-fc-dialog { width: 328px; max-width: calc(100vw - 16px); padding: 16px; border-radius: var(--moc-fc-radius-pop); overflow-y: auto; }
+.moc-fc-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.moc-fc-dialog .moc-fc-dialog__title { margin: 0; font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--moc-fc-text); text-align: center; flex: 1; }
+.moc-fc-dialog button.moc-fc-dialog__nav,
+.moc-fc-dialog button.moc-fc-dialog__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	margin: 0;
+	border: 1px solid var(--moc-fc-border);
+	border-radius: var(--moc-fc-radius-option);
+	background: var(--moc-fc-bg);
+	color: var(--moc-fc-accent-strong);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.2;
+	transition: background-color .15s var(--moc-fc-ease), border-color .15s var(--moc-fc-ease);
+}
+.moc-fc-dialog button.moc-fc-dialog__nav { width: 40px; padding: 0; }
+.moc-fc-dialog button.moc-fc-dialog__link { min-width: 44px; padding: 0 14px; border-color: transparent; }
+.moc-fc-dialog button:is(.moc-fc-dialog__nav, .moc-fc-dialog__link):is(:hover, :focus) { background: var(--moc-fc-hover); border-color: var(--moc-fc-border); color: var(--moc-fc-accent-strong); }
+.moc-fc-dialog button:is(.moc-fc-dialog__nav, .moc-fc-dialog__link):focus-visible { outline: 3px solid var(--moc-fc-focus); outline-offset: 1px; box-shadow: none; }
+.moc-fc-dialog button.moc-fc-dialog__nav[aria-disabled="true"] { opacity: .4; cursor: not-allowed; background: var(--moc-fc-bg); }
+.moc-fc-dialog__foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--moc-fc-border); }
+
+/* Grid: 7 × 6 cells of 40 px. */
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid { width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 16px; background: none; }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid :is(th, td) { padding: 0; border: 0; background: none; line-height: 40px; height: 40px; text-align: center; vertical-align: middle; }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid th { font-size: 16px; font-weight: 600; line-height: 32px; height: 32px; color: var(--moc-fc-muted); }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[data-date] { border-radius: var(--moc-fc-radius-option); cursor: pointer; color: var(--moc-fc-text); }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[data-date]:hover { background: var(--moc-fc-hover); }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[aria-current="date"] { font-weight: 700; box-shadow: inset 0 0 0 2px var(--moc-fc-accent); }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[aria-disabled="true"] { color: var(--moc-fc-muted); opacity: .5; text-decoration: line-through; cursor: not-allowed; background: none; }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[aria-selected="true"] { background: var(--moc-fc-accent); color: var(--moc-fc-on-accent); font-weight: 700; }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[aria-selected="true"][aria-current="date"] { box-shadow: inset 0 0 0 2px var(--moc-fc-accent), inset 0 0 0 4px var(--moc-fc-on-accent); }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[tabindex]:focus { outline: 0; box-shadow: none; }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[tabindex]:focus-visible { outline: 3px solid var(--moc-fc-focus); outline-offset: 1px; position: relative; z-index: 1; }
+.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[aria-current="date"][tabindex]:focus-visible { box-shadow: inset 0 0 0 2px var(--moc-fc-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+	.moc-fc-pop:not([hidden]),
+	.moc-fc-pop.is-above:not([hidden]) { animation: none; }
+	.moc-fc-select__button::after,
+	.moc-fc-select > .moc-fc-select__button.moc-fc-select__button,
+	.moc-fc-date > button.moc-fc-date__toggle,
+	.moc-fc-dialog button { transition: none; }
+}
+
+@media (forced-colors: active) {
+	.moc-fc-option.is-active,
+	.moc-fc-dialog table.moc-fc-grid.moc-fc-grid td[aria-selected="true"] { outline: 2px solid Highlight; }
+	.moc-fc-select__button::after,
+	.moc-fc-option[aria-selected="true"] .moc-fc-option__check { background: CanvasText; }
+}

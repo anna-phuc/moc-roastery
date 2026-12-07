@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Mộc Roastery Core
  * Description:       Site logic for Mộc Roastery: safe WooCommerce defaults for the local SQLite install, product brew-guide meta, shortcodes, shop filters, forms and Inquiries. Kept out of the theme so data and behaviour survive a theme switch.
- * Version:           0.9.0
+ * Version:           0.10.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            Mộc Roastery (portfolio demo)
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MOC_CORE_VERSION', '0.9.0' );
+define( 'MOC_CORE_VERSION', '0.10.0' );
 define( 'MOC_CORE_FILE', __FILE__ );
 define( 'MOC_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -34,6 +34,7 @@ require_once MOC_CORE_DIR . 'includes/blocks.php';
 require_once MOC_CORE_DIR . 'includes/seo-fields.php';
 require_once MOC_CORE_DIR . 'includes/inquiry.php';
 require_once MOC_CORE_DIR . 'includes/form-helpers.php';
+require_once MOC_CORE_DIR . 'includes/form-controls.php';
 require_once MOC_CORE_DIR . 'includes/form-contact.php';
 require_once MOC_CORE_DIR . 'includes/form-newsletter.php';
 require_once MOC_CORE_DIR . 'includes/seo.php';

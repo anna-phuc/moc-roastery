@@ -556,4 +556,106 @@ Không tạo file trong site ngoài ảnh bằng chứng `sites/moc-roastery/qa/
 - Revision cũ của #45/#85 còn shortcode (lịch sử, không sửa). Bản tĩnh cần xuất lại (Reviewer).
 - Script tạm nằm ngoài repo (scratchpad, thư mục riêng `mocx-tok-1725/`), không xóa gì.
 
+Gate cũ (Token cho trình soạn cổ điển): PASS
+
+## Form controls (2026-12-07)
+
+**Việc (orchestrator):** port component dropdown + date picker theo theme (bản mẫu AKD, `docs/form-controls-ux.md`) sang Moc;
+người dùng phàn nàn `<select>` native trên Chrome macOS nền đen + popup đè lên ô, lịch native nền đen.
+
+**Kiểm kê front end (sau JS, Playwright + curl 32 URL công khai + giỏ/checkout có hàng; không đụng wp-admin):**
+
+| Nơi | Field | Trước | Sau |
+| --- | --- | --- | --- |
+| /contact/ (`[moc_contact_form]` / block `moc/contact-form`) | `#moc-contact-topic` (Topic) | native | combobox `moc-fc` (desktop, pointer fine); điện thoại/tablet: native sáng |
+| /shop/, 4 danh mục, tìm sản phẩm | `#moc-orderby` (sort, `form="moc-filter-form"`) | selectWoo | giữ selectWoo, restyle + hành vi mở như moc-fc |
+| 8 PDP biến thể | `#weight`, `#grind` | selectWoo | giữ selectWoo, restyle; "Choose an option" màu muted như placeholder |
+| /cart/ (Calculate shipping) | `#calc_shipping_country/state` | selectWoo (WooCommerce) | giữ, restyle + tên ARIA |
+| /checkout/ | `#billing_/shipping_country`, `_state` | selectWoo (WooCommerce) | giữ, restyle |
+| My account › Addresses › Edit (đăng nhập) | country/state | selectWoo (WooCommerce) | giữ (cùng CSS/JS; chưa kiểm vì cần đăng nhập → QC) |
+| Footer newsletter, header search, login/register/lost password, 404, trang nội dung | – | không có select | – |
+| `input[type=date]` | – | **không có ở đâu** | không cần date picker; helper sẵn sàng (xem dưới) |
+
+Select native còn lại trên desktop (có lý do): chỉ khi **không JS** hoặc trước khi script defer chạy (progressive enhancement, form
+vẫn gửi được); popup hệ thống của Chrome macOS không chỉnh được bằng CSS. Admin (`inquiry.php` lọc loại) không thuộc phạm vi.
+
+**Cách làm:**
+- `moc-core/assets/js/form-controls.js` – chép nguyên bản AKD, đổi đúng `var NS = 'moc';` (+ 3 chú thích). Bỏ qua
+  `.select2-hidden-accessible` nên không chồng lên selectWoo.
+- `moc-core/assets/css/form-controls.css` – token `--moc-fc-*` map theo design.md/main.css: accent moss #3F5A2E (chữ surface 7,6:1),
+  accent-strong moss-dark #2F4622 (10,2:1 trên surface, 8,2:1 trên alt), hover alt #EDE3D0 (chữ 12,8:1), muted #65523F (7,3:1),
+  border/border-strong, focus #1F5FBF, radius 10 (r-btn) / 12 (r-md) / 6 (r-sm, mục), shadow-card, Be Vietnam Pro; `color-scheme: only light`.
+  Moc style field theo element nên ô combobox tự mang dáng select của theme (52 px, viền 1,5 px border-strong, bo 10, chevron 22 px
+  nét 1,75, hover viền nâu, focus outline 3 px + viền focus, lỗi `aria-invalid` viền error 2 px).
+- `moc-core/includes/form-controls.php` (mới, require trong `moc-core.php`): đăng ký style (`path` → core in inline, sau `moc-child-main`)
+  + script (`defer`, footer) + `window.mocFormControls` (chuỗi `__()` text domain `moc`, `dateOrder: mdy`, `weekStart` theo option);
+  style vào `<head>` chỉ khi trang có `[moc_contact_form]`/block `moc/contact-form` (filter `moc_core_enqueue_form_controls`);
+  `moc_core_form_field()` (form-helpers.php) gọi `moc_core_form_controls_enqueue()` khi in field `select`/`date` → script chỉ nạp ở trang có form đó.
+  Field `type => 'date'` đã hỗ trợ: quy tắc ngày truyền qua `attrs` (`min`/`max`, `data-moc-fc-closed-days`, `data-moc-fc-disabled-dates`)
+  từ cùng hàm PHP dùng để validate (ghi trong docblock). Hiện Moc không có field ngày.
+- `moc-child/assets/js/selects.js`: (1) như cũ cho sort + biến thể, thêm template "Choose an option" muted (chỉ select biến thể, không
+  phải "Featured" của sort); (2) cho MỌI selectWoo trên trang: mở dưới ô, chỉ lật lên khi dưới không đủ chỗ và trên rộng hơn, rút ngắn
+  list cho vừa (≥ 120 px) – quy tắc của moc-fc; xóa hướng "above" selectWoo nhớ từ lần trước; `data-input="keyboard|pointer"` để vòng
+  focus chỉ hiện khi dùng phím; `aria-controls` cho ô và ô tìm kiếm; `aria-label` cho ô tìm kiếm country/state và các ô selectWoo
+  WooCommerce để trống tên (máy tính phí ship ở giỏ). Tra phần đang mở qua DOM vì country-select.js của Woo gọi lại selectWoo() mỗi lần đổi nước.
+- `moc-child/inc/shop.php`: `moc_child_selectwoo_everywhere()` (ưu tiên 100) nạp selects.js ở mọi trang WooCommerce đã nạp selectWoo (giỏ, checkout, tài khoản).
+- `moc-child/assets/css/main.css` (+ `main.min.css` build lại bằng `tools/minify-css.mjs`): mục 7 `form, select, input, textarea
+  { color-scheme: only light; accent-color: var(--moss-dark) }` (picker native trên cảm ứng luôn sáng); khối selectWoo: list nền surface,
+  viền 1 px border, bo 10, shadow-card, cách ô 6 px (bù `margin-bottom:-4px` của select2.css), ô giữ góc bo khi mở, mục 44 px bo 6,
+  hover/highlight nền alt (trước: nền nâu chữ trắng), mục đã chọn = `data-selected` (ở selectWoo `aria-selected` là mục đang sáng)
+  moss-dark 600 + dấu ✓, vòng focus inset 2 px khi dùng phím (bỏ outline `:focus-visible` trên `li` để chỉ 1 chỉ báo), disabled gạch +
+  mờ, ô tìm kiếm như input; fade + trượt 6 px 140 ms, tắt khi reduced-motion; forced-colors.
+- Phiên bản: moc-child 0.11.0 (`style.css`, `MOC_CHILD_VERSION`), moc-core 0.10.0. `.pot` moc-core tạo lại (`wp i18n make-pot … --skip-block-json --exclude=patterns-archived`): 264 msgid (+8 chuỗi lịch).
+
+**File tạo:** `wp-content/plugins/moc-core/assets/js/form-controls.js`, `…/moc-core/assets/css/form-controls.css`, `…/moc-core/includes/form-controls.php`.
+**File sửa:** `wp-content/plugins/moc-core/moc-core.php`, `…/moc-core/includes/form-helpers.php`, `…/moc-core/languages/moc.pot`;
+`wp-content/themes/moc-child/assets/js/selects.js`, `…/moc-child/inc/shop.php`, `…/moc-child/assets/css/main.css`, `…/main.min.css`,
+`…/moc-child/functions.php`, `…/moc-child/style.css` (version).
+
+**Kiểm (kết quả):** (URL có `?fc=N` để bỏ qua WP Super Cache – không xóa cache)
+- Ảnh 1280 (OS dark mode) + 375: `scratchpad/fc-moc/` – `after-1280-contact-topic-open.png`,
+  `after-1280-shop-sort-open.png`, `after-1280-pdp-weight-open.png`, `after-1280-checkout-country-open.png`, `after-1280-checkout-state-open.png`,
+  `after-375-contact-topic.png`, `after-375-shop-sort-open.png`, `after-375-pdp-weight-open.png`; bản trước ở `…/fc-moc/before/`.
+  Không còn nền đen; list nền #FFFDF8, `color-scheme: light only`.
+- Contact 1280: combobox 52 px = ô Name; `aria-labelledby` = label; select thật `aria-hidden`, `tabindex=-1`, `data-moc-fc="on"`;
+  click label → focus combobox. Bàn phím: ↓ mở (giữ mục đang chọn), ↓/↑/Home/End/PageDown di chuyển, Esc đóng không đổi, gõ "b" mở + nhảy
+  "Brewing help", Enter chọn, Space mở, Tab chọn + sang Message, Alt+↓ mở / Alt+↑ chọn; `change` phát 1 lần; click ngoài đóng.
+  List: dưới ô 6 px, cùng mép trái, cùng rộng, z 9990, mục 44 px. `aria-invalid` chép sang ô (viền error 2 px).
+- 375 (hasTouch): không dựng combobox, select native `color-scheme: light only`, `accent-color` rgb(47,70,34); không JS: select native, 0 combobox.
+- Gửi form liên hệ 1 lần (chọn Topic "Wholesale" bằng list mới, chờ bẫy thời gian): 303 → `?moc_status=sent`, thông báo cảm ơn;
+  **inquiry #215** (private, `moc_topic` = Wholesale), email ghi ra `runtime/mail/moc-roastery/20261207-115206-6389.eml` (không gửi đi). Ghi vào STATUS chờ xóa.
+- Shop sort (selectWoo): Enter mở, ↓ → `data-input=keyboard`, mục sáng nền alt + vòng inset focus, mục chọn moss-dark + ✓, list dưới ô 6 px,
+  bằng ô, bo 10, shadow-card; Enter → `/shop/?orderby=price-desc` không tải lại trang, giá 78…15 giảm dần, ô hiện "Price: high to low".
+  Lọc vẫn chạy: Light → `?filter_roast=light&orderby=price-desc`, 4 sản phẩm, giữ sort.
+- PDP Da Lat Honey Arabica: chọn 500 g + Whole bean → variation #49, giá $34.00 (cả giá tóm tắt), nút giỏ bật; bàn phím đổi Weight → 1 kg
+  ($62.00, biến thể #52 hết hàng → nút tắt như seed). Phím Home trong list selectWoo không hỗ trợ (hành vi gốc selectWoo, không đổi).
+- Checkout (không đặt đơn): gõ "vietn" + Enter → VN, State thành input ẩn, ship International $15; quay lại US → State select, Flat rate $6.
+  Vị trí list country (vh 900): ô ở 20 %/50 % → mở dưới; 75 %/92 % → lật lên (dưới không đủ, trên rộng hơn) – như moc-fc; mở lại sau khi
+  đã lật lên → về dưới; vh 560 → rút list còn 208–264 px, mép 8 px.
+- axe (mọi rule) khi list mở: contact 0 vi phạm WCAG, shop sort 0, PDP 0, checkout country/state 0, giỏ (máy tính ship) 0.
+  Còn best-practice: `region` (moderate) – popup gắn vào `<body>` ngoài landmark (thiết kế của moc-fc như AKD, và của selectWoo từ trước),
+  `heading-order` checkout (có từ trước). So sánh chặn selects.js (= trước sửa): giỏ/checkout khi mở có thêm `aria-required-attr` (ô + ô tìm
+  kiếm thiếu aria-controls), `label` (ô tìm kiếm), `aria-input-field-name` (ô máy tính ship) – đã sửa, không có vi phạm mới. 375 contact: 0.
+- Console: 0 lỗi (contact, shop, PDP, cart, checkout, 375).
+- PHPCS (`source ../../scripts/env.sh; "$WPP_PHP" vendor/bin/phpcs` trong `sites/moc-roastery`): 5 file sửa exit 0; toàn bộ `-q` exit 0.
+  `php -l` 5 file OK; `node --check` 2 file JS OK. `bash qa/scripts/check-php-log.sh moc-roastery`: PASS (trước và sau mọi test).
+- Hồi quy Playwright (qa/):
+  - `playwright.moc-layout.config.ts` B–G (bỏ 4 test cần đăng nhập/đặt đơn: C order 1, C2, E account đăng nhập, G đã đăng nhập): **21 passed**
+    (gồm F select2 sort + keyboard + AJAX, F no-JS, F shop filters, F PDP, B checkout, B cart).
+  - Layout A (`moc-roastery-layout.spec.ts`, 28 trang × khổ, gồm contact/shop/PDP/cart/checkout rỗng): **28 passed**.
+  - `SITE=moc-roastery … playwright.chrome.config.ts` (common + moc-roastery.spec, 4 khổ): 49 passed, 9 skipped, 6 failed – **lỗi cũ, không do
+    lượt này**: "T13 script lọc nhỏ" (shop-filter.js 3 574 B > 3 072, file không đổi từ 2026-12-05) và "T13 lọc AJAX" (test `check` ô origin/brew
+    method trong nhóm gập `data-fold` từ LAY-026 → timeout; chặn selects.js vẫn y hệt).
+  - `playwright.moc-checkout.config.ts` (không MOC_PLACE_ORDER): 4 failed – **spec cũ**: `cart30()` bấm `label.option` Weight pill, đã thay bằng
+    select ở CR-01.8 (2026-12-05); không chạy tới bước đổi. Không tạo đơn (vẫn 5 đơn).
+  - Không chạy: `moc-roastery-cache.spec` (gửi form → tạo thêm inquiry), `moc-roastery-e2e.spec` (đăng nhập tài khoản test).
+
+**Còn lại / lưu ý:**
+- WP Super Cache: bản cache cũ của trang (TTL 1800 s) chưa có CSS/JS mới tới khi hết hạn – người dùng có thể xóa cache trong admin nếu muốn
+  xem ngay; Builder không xóa.
+- My account › Edit address (country/state, cần đăng nhập): dùng cùng CSS/JS, QC kiểm.
+- 2 spec cũ cần QA cập nhật (không sửa test của QA): T13 (nhóm gập + giới hạn 3 KB shop-filter.js), T24 checkout (`label.option`).
+- Bản tĩnh cần xuất lại (orchestrator).
+- Lỡ vi phạm quy tắc: 1 lệnh Bash có heredoc rỗng (`python3 - <<'X'` không nội dung, kèm grep) – không chạy gì, không tạo/xóa file; đã dừng dùng.
+
 GATE: PASS

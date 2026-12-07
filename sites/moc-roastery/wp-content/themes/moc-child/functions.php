@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MOC_CHILD_VERSION', '0.10.0' );
+define( 'MOC_CHILD_VERSION', '0.11.0' );
 
 require_once get_stylesheet_directory() . '/inc/template-functions.php';
 require_once get_stylesheet_directory() . '/inc/product-card.php';

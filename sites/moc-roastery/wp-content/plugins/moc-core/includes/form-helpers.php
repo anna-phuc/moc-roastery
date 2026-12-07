@@ -652,7 +652,8 @@ function moc_core_attr_html( $attrs ) {
  *     @type string $form     Form type.
  *     @type string $name     Field name (POST key).
  *     @type string $label    Visible label (for checkboxes: limited HTML, links only).
- *     @type string $type     text|email|select|textarea|checkbox.
+ *     @type string $type     text|email|select|textarea|checkbox|date (select/date: themed control on
+ *                            desktop, see form-controls.php; date rules go in $attrs).
  *     @type bool   $required Required.
  *     @type string $value    Current value.
  *     @type string $error    Error message.
@@ -703,6 +704,11 @@ function moc_core_form_field( $args ) {
 		$attrs['aria-describedby'] = implode( ' ', $described );
 	}
 	$attr_html = moc_core_attr_html( $attrs );
+
+	// Themed select / date picker on desktop (progressive enhancement, see moc_core_register_form_controls()).
+	if ( in_array( $args['type'], array( 'select', 'date' ), true ) && function_exists( 'moc_core_form_controls_enqueue' ) ) {
+		moc_core_form_controls_enqueue();
+	}
 
 	$req = $args['required'] ? ' <span class="req" aria-hidden="true">*</span>' : '';
 

@@ -172,6 +172,21 @@ function moc_child_enqueue_selects() {
 }
 
 /**
+ * Wherever WooCommerce loads selectWoo itself (cart shipping calculator, checkout and My account
+ * country/state boxes), also load assets/js/selects.js: its open-list behaviour (opens below, fits the
+ * viewport, keyboard ring – same as the moc-fc combobox of moc-core) applies to every selectWoo box.
+ * Runs after WooCommerce (priority 10) and the theme's own calls (priority 20).
+ *
+ * @return void
+ */
+function moc_child_selectwoo_everywhere() {
+	if ( wp_script_is( 'selectWoo', 'enqueued' ) && ! wp_script_is( 'moc-selects', 'enqueued' ) ) {
+		moc_child_enqueue_selects();
+	}
+}
+add_action( 'wp_enqueue_scripts', 'moc_child_selectwoo_everywhere', 100 );
+
+/**
  * Load the select2 stylesheet without blocking rendering on the shop and product pages (cart, checkout
  * and account pages keep WooCommerce's normal loading: their country/state boxes are visible at once).
  *
